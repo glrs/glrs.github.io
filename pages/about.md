@@ -3,7 +3,7 @@ layout: page
 title: About me
 permalink: /about/
 sketch: walk
-sketch_shows: me with a backpack, walking along a path into the woods
+sketch_shows: me with a backpack, on a trail into a mixed forest with mossy stones
 ---
 Hi, I'm Tasos, a bioinformatician in Stockholm.
 
