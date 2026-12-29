@@ -1,10 +1,11 @@
 ---
 layout: default
 title: Blog
-comments: true
-weight: 2
 permalink: /blog/
 ---
-
-{% include blog/search.html %}
-{% include blog/index.html %}
+<div class="wrap head blog"><h1>Blog</h1><ul class="list">
+{% for p in site.posts %}{% assign url = p.url | relative_url %}{% assign date = p.date | date: "%B %Y" %}{% include row.html url=url title=p.title small=date picture=p.image pencil=p.pencil level=2 %}
+{% endfor %}</ul>
+{% if site.data.code.size > 0 %}<h2 class="code">Code on GitHub</h2><ul class="list">
+{% for c in site.data.code %}{% include row.html url=c.url title=c.name small="Opens on GitHub" picture=c.picture pencil=c.pencil level=3 %}
+{% endfor %}</ul>{% endif %}</div>

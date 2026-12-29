@@ -1,0 +1,59 @@
+// The big sketches on the front page, 1100 x 660. Which ones are shown, in which order, is the HERO list in build.py.
+const heroShadow=(S,P,pts,g=5,d=.3)=>{S.obj();S.hatch(pts.map(p=>P(p)),-.12,g,{d,w:1.6,fade:.14})};
+const arrow=(S,p)=>{const c=curve(p),e=c.at(-1),b=c.at(-9),a=Math.atan2(e[1]-b[1],e[0]-b[0]);S.obj();S.line(c,{w:1.6,d:.85,taper:.05,k:4});S.line([a+2.6,a-2.6].map(t=>[e[0]+Math.cos(t)*17,e[1]+Math.sin(t)*17]).toSpliced(1,0,e),{w:1.6,d:.85,taper:.05,k:4})};
+// A handwritten number goes in, ten answers come out
+const DIGIT=[[[[.5,.08],[.24,.22],[.2,.6],[.42,.92],[.7,.78],[.76,.38],[.5,.08]]],[[[.36,.26],[.54,.08],[.52,.92]]],[[[.24,.26],[.46,.08],[.72,.24],[.56,.54],[.22,.9],[.78,.88]]],[[[.24,.16],[.5,.07],[.71,.22],[.62,.39],[.42,.46]],[[.42,.46],[.66,.52],[.75,.7],[.56,.91],[.22,.84]]],[[[.56,.08],[.2,.62],[.8,.6]],[[.62,.4],[.58,.94]]],[[[.72,.1],[.34,.1],[.28,.44],[.6,.42],[.72,.7],[.48,.92],[.22,.82]]],[[[.62,.08],[.32,.4],[.26,.76],[.5,.93],[.7,.72],[.5,.54],[.3,.68]]],[[[.22,.12],[.76,.1],[.42,.92]]],[[[.66,.2],[.42,.08],[.32,.28],[.68,.64],[.5,.92],[.28,.72],[.68,.32],[.66,.2]]],[[[.7,.28],[.44,.1],[.28,.34],[.5,.5],[.7,.28],[.66,.6],[.54,.93]]]];
+function heroDigits(){
+  const S=new Sketch(1100,660,6),is=3,r=S.r;S.flow=9;
+  const a=-.07,T=(u,v)=>{const x=u*330,y=v*380;return[62+x*Math.cos(a)-y*Math.sin(a),176+x*Math.sin(a)+y*Math.cos(a)]},pg=[T(0,0),T(1,0),T(1,.86),T(.86,1),T(0,1)];
+  S.hatch([T(.04,1),T(.88,1),T(1.0,.88),T(1,.04),T(1.05,.06),T(1.06,.93),T(.92,1.05),T(.06,1.05)],-.6,4.5,{d:.4,fade:.2});
+  S.obj(pg);S.poly(pg,{w:1.8,d:.95});S.line(curve([T(.86,1),T(.875,.9),T(.89,.865),T(1,.86)]),{w:1.5,d:.85});S.hatch([T(.86,1),T(.885,.87),T(1,.86)],.4,3.2,{d:.5});
+  for(const st of DIGIT[is])for(let i=0;i<9;i++)S.line(curve(st).map(p=>T(.1+p[0]*.78+(r()-.5)*.0,.1+p[1]*.74)).map(p=>[p[0]+Math.cos(i*2.4)*i*.95,p[1]+Math.sin(i*2.4)*i*.95]),{w:3,d:.82,taper:.04,wob:1.1,k:2});
+  // the pencil that wrote it
+  {const e=T(.1+.22*.78,.1+.84*.74),g=.72,q=(l,s)=>[e[0]-l*Math.cos(g)*.62+s*Math.sin(g)-6,e[1]+l*Math.sin(g)*.8+s*Math.cos(g)+3];const L=232,b=[q(0,0),q(40,-11),q(L,-11),q(L,11),q(40,11)];S.obj(b);for(const[m,n]of[[b[0],b[1]],[b[1],b[2]],[b[2],b[3]],[b[3],b[4]],[b[4],b[0]]])S.edge(m,n,{over:0,w:1.7,d:.95,k:3});S.edge(q(42,-3),q(L,-3),{over:0,d:.6,k:3});S.edge(q(L-20,-11),q(L-20,11),{over:0,d:.8,k:3});S.line(curve([q(40,-11),q(46,-6),q(41,0),q(46,6),q(40,11)]),{d:.7,k:3});S.hatch([q(42,-2),q(L,-2),q(L,11),q(42,11)],.2,3.2,{d:.5,k:3});S.hatch([q(0,0),q(13,-3.4),q(13,3.4)],.9,1.4,{d:1,k:3})}
+  const col=(x,n,y0,y1)=>Array.from({length:n},(_,i)=>[x,lerp(y0,y1,n>1?i/(n-1):.5)]),A=col(520,7,130,570),B=col(690,6,160,540),D=col(872,10,62,626),hotA=[1,3,4],hotB=[1,4],rad=[17,17,20];
+  const wire=(p,q,ra,rb,hot)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]),f=t=>[lerp(p[0],q[0],t),lerp(p[1],q[1],t)],ln=[f((ra+3)/d),f(1-(rb+3)/d)];S.line(ln,hot?{w:1.7,d:.95,k:2,taper:.05}:{w:1,d:.34,k:1,taper:.1});if(hot)S.line(ln,{w:1.2,d:.6,off:1.4,k:2})};
+  S.obj();A.forEach((p,i)=>{const s=[T(1,.2+i*.09)[0]+16,T(1,.2+i*.09)[1]];wire(s,p,0,17,hotA.includes(i))});
+  A.forEach((p,i)=>B.forEach((q,j)=>wire(p,q,17,17,hotA.includes(i)&&hotB.includes(j))));B.forEach((p,i)=>D.forEach((q,j)=>wire(p,q,17,20,hotB.includes(i)&&j===is)));
+  const node=(p,R,hot)=>{const c=ring(t=>[p[0]+Math.cos(t)*R,p[1]+Math.sin(t)*R],30);S.loop(c,{w:1.6,d:.92});if(hot){S.hatch(c,.8,2.6,{d:.8});S.hatch(c,-.7,3.4,{d:.6})}else S.hatch(c.slice(2,15),.8,4.5,{d:.3})};
+  A.forEach((p,i)=>node(p,17,hotA.includes(i)));B.forEach((p,i)=>node(p,17,hotB.includes(i)));D.forEach((p,i)=>{node(p,20,i===is);const s=i===is?66:38,x=p[0]+(i===is?38:36),y=p[1]-s/2;for(const st of DIGIT[i])for(let k=0;k<(i===is?5:2);k++)S.line(curve(st).map(q=>[x+q[0]*s*.86+Math.cos(k*2.4)*k*.7,y+q[1]*s+Math.sin(k*2.4)*k*.7]),{w:i===is?2.2:1.5,d:i===is?.95:.7,taper:.05,wob:.5})});
+  S.loop(ring(t=>[D[is][0]+68+Math.cos(t)*52,D[is][1]+Math.sin(t)*43],40),{w:1.8,d:.9,wob:2,k:4});
+  arrow(S,[[358,72],[380,76],[392,92],[390,134]]);return S}
+
+// A Raspberry Pi that listens and answers: microphone, board, speaker
+function heroVoice(){
+  const S=desk('pi',1100,660,1750,290,72,11),P=S.P,wave=(x,y,r,a,b,n)=>{S.obj();for(let i=0;i<n;i++)S.line(Array.from({length:22},(_,j)=>{const t=lerp(a,b,j/21),R=r+i*24;return[x+Math.cos(t)*R,y+Math.sin(t)*R]}),{w:1.9,d:.9-i*.14,taper:.18,k:3})};
+  S.obj();S.line([[20,332],[500,328],[1080,333]],{d:.24,k:0});
+  // speaker
+  heroShadow(S,P,[[34,-31,0],[45,-31,0],[50,-26,0],[46,-20,0],[36,-20,0]],5,.34);
+  {const w=9.5,h=15,m=place(34,-29,0,-.06),Q=(u,v)=>P(m(u,0,v));box(S,P,m,w,8,h,{left:1,front:9,e:{w:1.9,d:.95}});
+   for(const[v,r]of[[5,3.5],[11.4,1.9]]){const c=(k,o=0)=>ring(t=>Q(4.75+Math.cos(t)*k+o,v+Math.sin(t)*k),44);S.obj(c(r));S.loop(c(r),{w:1.9,d:.95});S.loop(c(r*.82),{w:1.2,d:.65});S.hatch(c(r*.8),.8,4,{d:.5});S.hatch(c(r*.8),-.7,6,{d:.3});S.obj(c(r*.34));S.loop(c(r*.34),{w:1.5,d:.9});S.hatch(c(r*.34),.3,2.6,{d:.7})}}
+  // microphone on its foot
+  heroShadow(S,P,[[-1,-28,0],[7,-29,0],[11,-26,0],[7,-22,0],[0,-22,0]],5,.34);
+  {const cx=3.4,cy=-26,C=(r,z)=>ring(t=>P([cx+Math.cos(t)*r,cy+Math.sin(t)*r,z]),48),b=C(3.7,0),t=C(3.7,.9);S.obj(hull([...b,...t]));S.loop(t,{w:1.8,d:.95});S.line(b.slice(24),{w:1.8,d:.95});S.hatch(hull([...b.slice(24),...t.slice(24)]),1.5,4,{d:.5});
+   const a=P([cx,cy,.9]),e=P([cx,cy,8.4]);S.obj([[a[0]-5,a[1]],[a[0]+5,a[1]],[e[0]+5,e[1]],[e[0]-5,e[1]]]);for(const k of[-5,5])S.edge([a[0]+k,a[1]],[e[0]+k,e[1]],{over:0,w:1.7,d:.9});S.hatch([[a[0],a[1]],[a[0]+5,a[1]],[e[0]+5,e[1]],[e[0],e[1]]],.4,3,{d:.6});
+   const x=e[0],y=e[1]-62,cap=(rx,ry,top)=>[...Array.from({length:24},(_,i)=>{const t=Math.PI+Math.PI*i/23;return[x+Math.cos(t)*rx,y-top+Math.sin(t)*ry]}),...Array.from({length:24},(_,i)=>{const t=Math.PI*i/23;return[x+Math.cos(t)*rx,y+top+Math.sin(t)*ry]})],B=cap(38,38,30);
+   S.obj(B);S.loop(B,{w:1.9,d:.95});S.hatch(B,.75,8,{d:.55});S.hatch(B,-.75,8,{d:.55});S.hatch(B.filter(p=>p[0]>x),1.57,5,{d:.4});const g=[[x-39,y+12],[x+39,y+12],[x+39,y+26],[x-39,y+26]];S.obj(g);S.poly(g,{over:0,w:1.7,d:.95});S.hatch(g,.6,4,{d:.4});
+   const cab=curve([P([cx+3.4,cy-1,.4]),P([8.5,-31,.2]),P([10.5,-34,.2]),P([13.4,-31.4,.8])],20);S.obj();S.line(cab,{w:1.8,d:.9,taper:.03});S.line(cab.map(p=>[p[0]+3,p[1]+4]),{w:1.5,d:.7,taper:.03});
+   wave(x,y,70,Math.PI*.8,Math.PI*1.2,3)}
+  {const c=P([44.6,-28,7]);wave(c[0]-8,c[1],34,-.55,.55,3)}
+  arrow(S,[[430,112],[468,116],[492,140],[498,206]]);return S}
+// A notebook on the laptop, running on a computer somewhere else
+function heroNotebook(){
+  const S=desk('laptop',1100,660,1500,470,392,11,{x:-25,y:-14,r:.1,blank:1}),P=S.P,V=S.V,q=(a,b,c,d)=>[V(a,b),V(c,b),V(c,d),V(a,d)];
+  // the page: a cell of code, a chart, one more cell
+  const cell=(y,rows)=>{const h=.075*rows.length+.035,b=q(.1,y,.95,y-h);S.poly(b,{over:0,w:1.1,d:.6});S.hatch(b,.7,8,{d:.16});S.line([V(.03,y-.045),V(.075,y-.045)],{w:1.7,d:.8,taper:.2});rows.forEach((r,i)=>{let x=.13;for(const w of r){S.line([V(x,y-.05-i*.075),V(x+w,y-.05-i*.075)],{w:2,d:.85,taper:.15,wob:1.1});x+=w+.03}})};
+  cell(.96,[[.08,.17,.06,.12],[.05,.22,.1]]);
+  S.edge(V(.16,.7),V(.16,.27),{over:4,w:1.5,d:.9});S.edge(V(.16,.27),V(.9,.27),{over:4,w:1.5,d:.9});for(let i=1;i<6;i++)S.line([V(.16+i*.13,.27),V(.16+i*.13,.25)],{w:1.2,d:.7});for(let i=1;i<4;i++)S.line([V(.145,.27+i*.12),V(.16,.27+i*.12)],{w:1.2,d:.7});
+  const f=(g,o)=>S.line(Array.from({length:30},(_,i)=>V(.17+.7*i/29,.27+.42*g(i/29))),o);f(t=>.95*Math.exp(-t*4.2)+.05,{w:2,d:.95,taper:.04});f(t=>.85*Math.exp(-t*3.1)+.09,{w:1.2,d:.55,taper:.04});f(t=>.88-.7*Math.exp(-t*6),{w:2,d:.95,taper:.04});
+  cell(.19,[[.1,.07,.2]]);
+  // the computer that does the work
+  heroShadow(S,P,[[33,-18,0],[50,-18,0],[62,-8,0],[56,6,0],[36,6,0]],5,.34);
+  {const w=13,h=31,m=place(33,-16,0,-.08),Q=(u,v)=>P(m(u,0,v));box(S,P,m,w,20,h,{left:1,front:9,e:{w:1.9,d:.95}});
+   const slot=(a,b,c,d)=>{const p=[Q(a,b),Q(c,b),Q(c,d),Q(a,d)];S.poly(p,{over:0,w:1.4,d:.85});return p};slot(1.3,29,11.7,25.4);S.line([Q(2,27),Q(11,27)],{w:1.4,d:.8});slot(1.3,24,11.7,20.4);S.line([Q(2,22),Q(11,22)],{w:1.4,d:.8});
+   S.loop(ring(t=>Q(6.5+Math.cos(t)*1.2,16.8+Math.sin(t)*1.2),24),{w:1.8,d:.95});S.line([Q(6.5,17.1),Q(6.5,18.3)],{w:1.8,d:.95});for(const u of[9.4,10.8]){const c=ring(t=>Q(u+Math.cos(t)*.4,16.8+Math.sin(t)*.4),12);S.loop(c,{w:1.3,d:.9});S.hatch(c,.7,1.8,{d:.9})}
+   for(let i=0;i<8;i++)S.line([Q(2,3+i*1.25),Q(11,3+i*1.25)],{w:1.7,d:.8,taper:.05})}
+  // the line between them
+  S.obj();{const c=curve([[506,300],[560,236],[640,206],[730,214],[790,250]],26);for(let i=0;i+7<c.length;i+=12)S.line(c.slice(i,i+8),{w:2,d:.95,taper:.12,k:3});const h=(p,a)=>{for(const s of[2.55,-2.55])S.line([p,[p[0]+Math.cos(a+s)*20,p[1]+Math.sin(a+s)*20]],{w:1.9,d:.95,taper:.1,k:3})};h(c[0],Math.PI*.71);h(c.at(-1),.6)}
+  arrow(S,[[712,96],[736,102],[742,124],[726,176]]);return S}
+const HERO={digits:heroDigits,voice:heroVoice,note:heroNotebook,};

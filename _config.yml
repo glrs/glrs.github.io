@@ -1,15 +1,11 @@
-### Site Settings ###
-title               : glrs.dev
-description         : >-
-                      Things I build, from software to woodworking.
-tagline             : Things I build...<br>...from software to woodworking
-url                 : "https://glrs.github.io"
-baseurl             : ""                     # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
-repository          : glrs/glrs.github.io    # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
-open_new_tab        : false                             # Opens external URLs in new tab (works for posts, projects and navbar only)
+### Site ###
+title: glrs.dev
+description: Things I build, from software to woodworking.
+url: "https://glrs.github.io"
+baseurl: ""
+repository: glrs/glrs.github.io
+permalink: /blog/:title
 
-
-### Plugins ###
 plugins:
   - jemoji
   - jekyll-redirect-from
@@ -17,105 +13,46 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
 
-
-### Social / SEO ###
-twitter:
-  username: anasglar
-  card: summary
-social:
-  name: Tasos Glrs
-  links:
-    - https://github.com/glrs
-    - https://stackoverflow.com/u/4618605/tasosglrs
-    - https://twitter.com/anasglar
-
-
-### Navbar Settings ###
-nav_exclude:                                            # The following paths are excluded from navbar
-  - pages/tags.html
-  - pages/404.html
-  - pages/index.md
-  - documentation/partials/**                           # For Documentation Only
-
-
-### Author Info ###
-author:
-  name              : Tasos Glrs
-  image             : img/my_avatar_icon.png
-  light_image       : img/my_avatar_icon.png
-  dark_image        : img/my_avatar_icon-inverse.png
-# behance           : your_username
-# dribbble          : your_username
-  email             : glaros@outlook.com
-# facebook          : your_username
-  github            : glrs
-# gitlab            : your_username
-# instagram         : your_username
-# kaggle            : your_username
-# linkedin          : your_username
-# medium            : your_username
-# soundcloud        : your_username
-# spotify           : your_username
-  stackoverflow     : 4618605/tasosglrs
-# tumblr            : your_username.tumblr.com
-# twitch            : your_username
-  twitter           : anasglar
-# vimeo             : your_username
-# youtube           : your_channel_name
-# keybase           : your_username
-
-
-### Posts ###
-permalink: /blog/:title
-
-
-### Collections ###
+# The things in the playground
 collections:
   projects:
     output: true
     permalink: /projects/:name
 
+defaults:
+  - scope: {path: "", type: projects}
+    values: {layout: page}
+  - scope: {path: "", type: posts}
+    values: {layout: post, comments: true}
 
-### Disqus ###
+# Drawing scripts used on every page, in this order (files in assets/js)
+scripts: [pencil.js, drawings.js, sketches.js, picture.js]
+
+### What search engines and link previews read ###
+author:
+  name: glrs.dev
+  twitter: anasglar
+twitter:
+  username: anasglar
+  card: summary
+social:
+  name: glrs.dev
+  links:
+    - https://github.com/glrs
+    - https://stackoverflow.com/u/4618605/tasosglrs
+    - https://twitter.com/anasglar
+
+### Comments and visitor statistics (only on the published site) ###
 disqus:
-  shortname: glrs                     # Your website Shortname on disqus
-
-
-### Analytics ###
+  shortname: glrs
 analytics:
-  enabled: true                                        # Set true to enable analytics
+  enabled: true
   google:
     tracking_id: G-P5ZVSEDC9L
 
-
-### Buy me a coffee ###
-# See https://www.buymeacoffee.com/
-buymeacoffee:
-  enabled: false
-  username: your_username
-  color: "#007bff"
-  message: "Thank you for visiting."                    # Message to be displayed aside from the button for a few seconds.
-  description: "Support me on Buy me a coffee!"
-
-
-### Defaults for collections ###
-defaults:
-  - scope:
-      path: ""
-      type: "projects"
-    values:
-      layout: "page"
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      comments: true                                   # Set to true to enable disqus comments
-
-
-### Exclude from processing ###
 exclude:
   - README.md
-  - CONTRIBUTING.md
-  - LICENSE
+  - Gemfile
+  - Gemfile.lock
   - vendor
   - "*.log"

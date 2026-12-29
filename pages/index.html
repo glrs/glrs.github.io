@@ -1,0 +1,32 @@
+---
+layout: default
+permalink: /
+digits: true
+---
+<section class="hero wrap"><h1>Hi, I'm Tasos</h1><p>I'm a bioinformatician in Stockholm. After work I build things, from software to woodworking.</p>
+<h2 class="explore">Explore</h2>
+<div class="desk"><a class="show" href="{{ site.data.sketches.first.url | relative_url }}"><canvas></canvas><span class="note hand"></span></a><div class="turns" role="group" aria-label="Explore the projects">
+{%- for s in site.data.sketches -%}
+{%- assign at = s.note_at | split: ' ' -%}
+<button type="button" class="hand" data-hero="{{ s.drawing }}" data-href="{{ s.url | relative_url }}" data-note="{{ s.note }}" data-at="{{ s.note_at }}{% if at.size == 2 %} {{ s.note_at }}{% endif %}" data-alt="Pencil drawing of {{ s.shows }}">{{ s.name }}<canvas class="u"></canvas></button>
+{%- endfor -%}
+<button type="button" class="hold" aria-label="Pause the sketches"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="a" d="M8.4 5.2 8 18.8M15.8 5 15.6 19"/><path class="b" d="M8 5.2 18.6 12.2 7.8 18.9Z"/></svg></button></div></div></section>
+
+<section class="part wrap" id="playground"><h2>Playground</h2><p class="lead">Things you can use right here.</p>
+<div class="two{% if site.projects.size == 1 %} one{% endif %}">
+{%- for p in site.projects -%}
+{%- assign url = p.url | relative_url -%}
+{%- if p.layout == 'digits' -%}
+<div data-app><div class="pic"><div class="box">{% include picture.html src=p.image pencil=p.pencil wipe=true %}<span class="ask hand">draw a number here</span><canvas class="pad" aria-label="Drawing pad"></canvas></div><span class="say hand" aria-live="polite"></span><canvas class="f"></canvas></div>
+<div><h3>{{ p.title }}</h3><p>{{ p.description }}</p><div class="acts">{% include go.html url=url text="Open the app" %}<button type="button" class="go rub">Rub it out<canvas class="u"></canvas></button></div></div></div>
+{%- else -%}
+<div><a class="pic" href="{{ url }}" aria-label="{{ p.title }}">{% include picture.html src=p.image pencil=p.pencil %}<canvas class="f"></canvas></a><h3>{{ p.title }}</h3><p>{{ p.description }}</p>{% include go.html url=url text="Open it" %}</div>
+{%- endif -%}
+{%- endfor -%}
+</div></section>
+
+<section class="part wrap split"><div><h2>Blog</h2><ul class="list">
+{% for p in site.posts limit: 3 %}{% assign url = p.url | relative_url %}{% assign date = p.date | date: "%B %Y" %}{% include row.html url=url title=p.title small=date picture=p.image pencil=p.pencil level=3 %}
+{% endfor %}</ul>{% assign url = '/blog/' | relative_url %}{% include go.html url=url text="See all articles" %}</div><canvas class="draw" data-draw="notebook" role="img" aria-label="Pencil drawing of an open notebook"></canvas></section>
+
+<section class="part wrap split"><canvas class="draw" data-draw="tools" role="img" aria-label="Pencil drawing of a hand saw and a try square"></canvas><div><h2>About</h2><p>I studied computer science first and bioinformatics later on. When I'm not building something, I'm probably climbing or hiking.</p>{% assign url = '/about/' | relative_url %}{% include go.html url=url text="More about me" %}</div></section>
