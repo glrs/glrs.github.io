@@ -1,6 +1,9 @@
 ---
 layout: default
 ---
-<article class="page"><h1>{{ page.title }}</h1><div class="text" style="margin-top:28px">
+{%- comment -%} sketch: a drawing beside the text. It is a file in assets/js with the same name {%- endcomment -%}
+<article class="{% if page.sketch %}wrap beside{% else %}page{% endif %}"><div class="words"><h1>{{ page.title }}</h1><div class="text" style="margin-top:28px">
 {{ content }}
-</div></article>
+</div></div>
+{%- if page.sketch %}<canvas class="draw" data-draw="{{ page.sketch }}" role="img" aria-label="Pencil drawing of {{ page.sketch_shows }}"></canvas>{% endif %}
+</article>

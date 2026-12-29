@@ -28,13 +28,15 @@ class Sketch{
     for(let y=lo+gap*this.r();y<hi;y+=gap*(.75+this.r()*.5)){const xs=[];q.forEach((a,i)=>{const b=q[(i+1)%q.length];if((a[1]>y)!==(b[1]>y))xs.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))});xs.sort((a,b)=>a-b);
       for(let i=0;i+1<xs.length;i+=2){const l=xs[i+1]-xs[i];if(l<2)continue;const j=()=>(this.r()-.5)*Math.min(5,l*.12),f=o.fade?o.fade*this.r():0;
         this.line([B(xs[i]+j(),y+j()*.2),B(xs[i+1]-l*f+j(),y+j()*.2)],{w:1.3,d:.36,k:2,wob:.5,taper:.35,...o})}}return this}
-  build(){const out=[],r=this.r;const sil=this.items.map(i=>i.sil);
+  // even, if set, presses lighter where few pixels share many strokes, so small drawings don't fill up
+  // press(x,y), if set, says how hard the pencil presses at a point; strokes marked full ignore it
+  build(){const out=[],r=this.r,box=p=>{let a=1/0,b=1/0,c=-1/0,d=-1/0;for(const[x,y]of p){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}return[a,b,c,d]},sil=this.items.map(i=>i.sil&&{p:i.sil,b:box(i.sil)});
     this.items.forEach((it,n)=>{const front=sil.slice(n+1).filter(Boolean);
       for(const s of it.s){const P=[],off=s.off?(r()-.5)*2*s.off:0,ph=r()*99,f1=.018+r()*.012;let D=0;
         for(let i=0;i+1<s.pts.length;i++){const a=s.pts[i],b=s.pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L)continue;const nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;
-          for(let t=0;t<L;t+=.8){const u=D+t,wb=(Math.sin(u*f1+ph)+Math.sin(u*f1*2.7+ph*2)*.45)*s.wob+off;P.push([a[0]+(b[0]-a[0])*t/L+nx*wb,a[1]+(b[1]-a[1])*t/L+ny*wb])}D+=L}
-        const N=P.length,q=[];P.forEach((p,i)=>{if(front.some(f=>inside(p,f)))return;if(s.clip&&!inside(p,s.clip))return;
-          const t=i/N,e=Math.min(1,Math.min(t,1-t)/s.taper+.22),pr=s.d*e*(.86+.14*Math.sin(i*.05+ph));q.push(p[0],p[1],pr)});
+          for(let t=0;t<L;t+=.8){const u=D+t,wb=(Math.sin(u*f1+ph)+Math.sin(u*f1*2.7+ph*2)*.45)*s.wob+off;P.push([a[0]+(b[0]-a[0])*t/L+nx*wb,a[1]+(b[1]-a[1])*t/L+ny*wb,a[2]==null?1:lerp(a[2],b[2],t/L)])}D+=L}
+        const N=P.length,q=[],B=box(P),near=front.filter(({b})=>b[0]<=B[2]&&b[2]>=B[0]&&b[1]<=B[3]&&b[3]>=B[1]);P.forEach((p,i)=>{if(near.some(({p:f,b})=>p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3]&&inside(p,f)))return;if(s.clip&&!inside(p,s.clip))return;
+          const t=i/N,e=Math.min(1,Math.min(t,1-t)/s.taper+.22),pr=s.d*e*(.86+.14*Math.sin(i*.05+ph))*p[2]*(this.press&&!s.full?this.press(p[0],p[1]):1);q.push(p[0],p[1],pr)});
         if(q.length)out.push({q,w:s.w,k:s.k})}});
     // rough lines first, then outlines, then shading, all from left to right so it looks like someone is drawing.
     // flow: finish the picture part by part, from left to right
@@ -45,9 +47,9 @@ class Sheet{
   constructor(cv,sk){this.cv=cv;this.sk=sk.list?sk:sk.build();this.size()}
   size(){const w=this.cv.clientWidth;if(!w||w===this.cw)return;this.cw=w;const dpr=Math.min(2,devicePixelRatio||1),s=w*dpr/this.sk.w;this.cv.width=Math.round(w*dpr);this.cv.height=Math.round(this.sk.h*s);this.s=s;this.g=this.cv.getContext('2d');this.i=0;this.j=0;const p=this.p||0;this.p=0;this.to(p)}
   to(p){p=Math.min(1,p);if(p<=this.p)return;this.p=p;const T=p*this.sk.total,L=this.sk.list,g=this.g,s=this.s,R=Math.random;
-    for(;this.i<L.length;this.i++,this.j=0){const k=L[this.i];if(k.at>T)return;const n=Math.min(k.q.length/3,Math.ceil(T-k.at)),W=Math.max(.8,k.w*Math.sqrt(s)),dots=Math.max(2,Math.round(W*1.6*Math.max(1,s*.8)));
+    for(;this.i<L.length;this.i++,this.j=0){const k=L[this.i];if(k.at>T)return;const n=Math.min(k.q.length/3,Math.ceil(T-k.at)),W=Math.max(.8,k.w*Math.sqrt(s)),dots=Math.max(2,Math.round(W*1.6*Math.max(1,s*.8))),soft=this.sk.even?Math.min(1,Math.pow(s/1.3,this.sk.even)):1;
       for(;this.j<n;this.j++){if(s<1&&R()>s*1.2)continue;const x=k.q[this.j*3]*s,y=k.q[this.j*3+1]*s,pr=k.q[this.j*3+2];
         for(let m=0;m<dots;m++){const a=R()*TAU,d=Math.sqrt(R())*W*.75,X=x+Math.cos(a)*d+(R()-.5)*s*.5,Y=y+Math.sin(a)*d+(R()-.5)*s*.5,z=TOOTH[((Y|0)&255)*256+((X|0)&255)],al=(pr*1.45-z*.62);
-          if(al>.03){g.globalAlpha=Math.min(.85,al*.8);g.fillRect(X|0,Y|0,1,1)}}}
+          if(al>.03){g.globalAlpha=Math.min(.85,al*.8)*soft;g.fillRect(X|0,Y|0,1,1)}}}
       if(this.j<k.q.length/3)return}}
 }

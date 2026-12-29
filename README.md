@@ -29,6 +29,7 @@ Add a text file to `_projects` with a `title`, a `description` and an `image`. I
 | --- | --- |
 | Front page text | `pages/index.html` |
 | About text | `pages/about.md` |
+| The drawing beside the About text | `assets/js/walk.js`. Any page with `layout: page` can have one with `sketch:` |
 | The big sketches that take turns | `_data/sketches.yml`, drawn in `assets/js/sketches.js` |
 | "Code on GitHub" on the Blog page | `_data/code.yml` |
 | Footer icons | `_data/contact.yml` |

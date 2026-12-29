@@ -13,7 +13,8 @@
 (d=>{try{const t=localStorage.getItem('theme');if(t)d.theme=t}catch{}d.ink=(d.theme?d.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'white':'black'})(document.documentElement.dataset)
 </script>
 {% for file in site.scripts %}<script defer src="{{ file | prepend: '/assets/js/' | relative_url }}{{ v }}"></script>
-{% endfor %}{% if page.digits %}<script defer src="{{ '/assets/js/digits.js' | relative_url }}{{ v }}"></script>
+{% endfor %}{% if page.sketch %}<script defer src="{{ page.sketch | prepend: '/assets/js/' | append: '.js' | relative_url }}{{ v }}"></script>
+{% endif %}{% if page.digits %}<script defer src="{{ '/assets/js/digits.js' | relative_url }}{{ v }}"></script>
 {% endif %}<script defer src="{{ '/assets/js/site.js' | relative_url }}{{ v }}"></script>
 {% include analytics.html %}
 </head>

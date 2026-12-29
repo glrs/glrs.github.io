@@ -2,7 +2,7 @@
 (()=>{
 const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches,night=matchMedia('(prefers-color-scheme:dark)');
 // Theme: the visitor's own choice first, then the device's. The page head sets it before anything is drawn.
-const ink=()=>{root.dataset.ink=(root.dataset.theme?root.dataset.theme==='dark':night.matches)?'white':'black';pics.forEach(o=>o.key&&paint(o))};
+const ink=()=>{root.dataset.ink=(root.dataset.theme?root.dataset.theme==='dark':night.matches)?'white':'black';pics.forEach(o=>o.key&&paint(o));draws.forEach(d=>{if(d.s&&!d.pic&&DRAW[d.c.dataset.draw].length){d.s=new Sheet(d.c,DRAW[d.c.dataset.draw](root.dataset.ink==='white'));d.s.to(d.p)}})};
 night.addEventListener('change',ink);
 document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.ink==='white'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch{}ink()};
 // Paper grain over the big handwriting
@@ -38,7 +38,7 @@ addEventListener('scroll',middle,{passive:true});
 let last=0,busy=false;
 function tick(now){busy=false;const dt=Math.min(50,now-last||16);last=now;let more=false;
   for(const d of draws){if(!d.c.clientWidth||d.p>=1)continue;const r=d.c.getBoundingClientRect(),H=innerHeight;if(r.top>H*.92||r.bottom<0)continue;
-    if(!d.s){if(d.pic){if(!d.pic.img.naturalWidth)continue;const w=d.c.clientWidth,q=d.c.clientHeight/w,st=d.pic.el.dataset.pencil||'full';const W=w>400?Math.round(Math.min(1100,Math.max(820,w*1.5))):Math.round(Math.max(290,w*1.5)),h=Math.round(W*q);d.s=new Sheet(d.c,st==='full'?drawPicture(d.pic.img,W>500?820:W,Math.round((W>500?820:W)*q)):roughPicture(d.pic.img,W,h,st==='bare'?0:1))}else d.s=new Sheet(d.c,DRAW[d.c.dataset.draw]())}
+    if(!d.s){if(d.pic){if(!d.pic.img.naturalWidth)continue;const w=d.c.clientWidth,q=d.c.clientHeight/w,st=d.pic.el.dataset.pencil||'full';const W=w>400?Math.round(Math.min(1100,Math.max(820,w*1.5))):Math.round(Math.max(290,w*1.5)),h=Math.round(W*q);d.s=new Sheet(d.c,st==='full'?drawPicture(d.pic.img,W>500?820:W,Math.round((W>500?820:W)*q)):roughPicture(d.pic.img,W,h,st==='bare'?0:1))}else d.s=new Sheet(d.c,DRAW[d.c.dataset.draw](root.dataset.ink==='white'))}
     d.t+=dt;const scroll=(H*.92-r.top)/(H*.62+r.height*.35),goal=still?1:Math.min(1,Math.max(scroll*.9,d.t/(d.pic?r.width>400?4600:2600:r.width>400?4200:1500)));
     d.p=still?1:Math.min(goal,d.p+dt/(d.pic?2400:900));d.s.to(d.p);if(d.p<1)more=true;else if(d.pic){paint(d.pic);middle()}}
   if(more)wake()}
