@@ -5,10 +5,10 @@ permalink: /about/
 sketch: walk
 sketch_shows: me with a backpack, on a trail towards a mixed forest, with mossy stones around
 ---
-Hi, I'm Tasos, a bioinformatician in Stockholm.
+Hi, I’m Tasos, a bioinformatician in Stockholm. I studied computer science in Greece, then bioinformatics in Uppsala.
 
-After work I make things: software, electronics, and oftentimes tinkering with wood. This site is where I put them. You can read about, or try some of them right here in your browser.
+After work, I write software, tinker with electronics, and make things out of wood. When I’m not building something, I’m probably out climbing or hiking.
 
-I studied computer science first and bioinformatics later on. When I'm not building something, I'm probably climbing or hiking.
+Here you can read about my projects or try some of them right in your browser.
 
-If something here makes you curious, or you have any other reason to reach out, please say hi. I'd be happy to connect.
+If you’re curious about a project or have another reason to reach out, I’d love to hear from you.
