@@ -28,6 +28,7 @@ class Sketch{
     for(let y=lo+gap*this.r();y<hi;y+=gap*(.75+this.r()*.5)){const xs=[];q.forEach((a,i)=>{const b=q[(i+1)%q.length];if((a[1]>y)!==(b[1]>y))xs.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))});xs.sort((a,b)=>a-b);
       for(let i=0;i+1<xs.length;i+=2){const l=xs[i+1]-xs[i];if(l<2)continue;const j=()=>(this.r()-.5)*Math.min(5,l*.12),f=o.fade?o.fade*this.r():0;
         this.line([B(xs[i]+j(),y+j()*.2),B(xs[i+1]-l*f+j(),y+j()*.2)],{w:1.3,d:.36,k:2,wob:.5,taper:.35,...o})}}return this}
+  // even, if set, presses lighter where few pixels share many strokes, so small drawings don't fill up
   // press(x,y), if set, says how hard the pencil presses at a point; strokes marked full ignore it
   build(){const out=[],r=this.r,box=p=>{let a=1/0,b=1/0,c=-1/0,d=-1/0;for(const[x,y]of p){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}return[a,b,c,d]},sil=this.items.map(i=>i.sil&&{p:i.sil,b:box(i.sil)});
     this.items.forEach((it,n)=>{const front=sil.slice(n+1).filter(Boolean);
@@ -46,9 +47,9 @@ class Sheet{
   constructor(cv,sk){this.cv=cv;this.sk=sk.list?sk:sk.build();this.size()}
   size(){const w=this.cv.clientWidth;if(!w||w===this.cw)return;this.cw=w;const dpr=Math.min(2,devicePixelRatio||1),s=w*dpr/this.sk.w;this.cv.width=Math.round(w*dpr);this.cv.height=Math.round(this.sk.h*s);this.s=s;this.g=this.cv.getContext('2d');this.i=0;this.j=0;const p=this.p||0;this.p=0;this.to(p)}
   to(p){p=Math.min(1,p);if(p<=this.p)return;this.p=p;const T=p*this.sk.total,L=this.sk.list,g=this.g,s=this.s,R=Math.random;
-    for(;this.i<L.length;this.i++,this.j=0){const k=L[this.i];if(k.at>T)return;const n=Math.min(k.q.length/3,Math.ceil(T-k.at)),W=Math.max(.8,k.w*Math.sqrt(s)),dots=Math.max(2,Math.round(W*1.6*Math.max(1,s*.8)));
+    for(;this.i<L.length;this.i++,this.j=0){const k=L[this.i];if(k.at>T)return;const n=Math.min(k.q.length/3,Math.ceil(T-k.at)),W=Math.max(.8,k.w*Math.sqrt(s)),dots=Math.max(2,Math.round(W*1.6*Math.max(1,s*.8))),soft=this.sk.even?Math.min(1,Math.pow(s/1.3,this.sk.even)):1;
       for(;this.j<n;this.j++){if(s<1&&R()>s*1.2)continue;const x=k.q[this.j*3]*s,y=k.q[this.j*3+1]*s,pr=k.q[this.j*3+2];
         for(let m=0;m<dots;m++){const a=R()*TAU,d=Math.sqrt(R())*W*.75,X=x+Math.cos(a)*d+(R()-.5)*s*.5,Y=y+Math.sin(a)*d+(R()-.5)*s*.5,z=TOOTH[((Y|0)&255)*256+((X|0)&255)],al=(pr*1.45-z*.62);
-          if(al>.03){g.globalAlpha=Math.min(.85,al*.8);g.fillRect(X|0,Y|0,1,1)}}}
+          if(al>.03){g.globalAlpha=Math.min(.85,al*.8)*soft;g.fillRect(X|0,Y|0,1,1)}}}
       if(this.j<k.q.length/3)return}}
 }
