@@ -1,7 +1,13 @@
 ---
-layout: page
+layout: default
 title: Tags
 permalink: /blog/tags
 ---
-
-{% include blog/tags.html %}
+{%- assign names = '' | split: '' -%}
+{%- for p in site.posts %}{% assign names = names | concat: p.tags %}{% endfor -%}
+{%- assign names = names | uniq | sort -%}
+<article class="page tags"><h1>Tags</h1>
+{% for t in names %}<h2 id="{{ t | slugify }}">{{ t }}</h2><ul>
+{% for p in site.posts %}{% if p.tags contains t %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><small>{{ p.date | date: "%B %Y" }}</small></li>
+{% endif %}{% endfor %}</ul>
+{% endfor %}</article>

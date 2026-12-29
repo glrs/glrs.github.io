@@ -1,0 +1,15 @@
+# The icons on the right of the footer. "icon" is a file in _includes/icons.
+- name: Email
+  url: "mailto:glaros@outlook.com"
+  icon: envelope.svg
+  color: "#db4437"
+- name: GitHub
+  url: https://github.com/glrs
+  icon: github.svg
+- name: Stack Overflow
+  url: https://stackoverflow.com/u/4618605/tasosglrs
+  icon: stack-overflow.svg
+  color: "#f48024"
+- name: Twitter
+  url: https://twitter.com/anasglar
+  icon: x-twitter.svg

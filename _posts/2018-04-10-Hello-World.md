@@ -2,12 +2,11 @@
 layout: post
 title: Hello GitHub world!
 tags: hello-world
-style: fill
-color: secondary
-description:
 disqus_url: https://glrs.github.io/2018-04-10-Hello-World/
 redirect_from:
   - /2018-04-10-Hello-World/
+image: /assets/pictures/first-blog.jpg
+pencil: light
 ---
 
 This is my very first post. After months (or maybe years) of procrastination I decided to make an effort and bring my GitHub page to life. Enjoy!

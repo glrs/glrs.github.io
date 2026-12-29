@@ -1,0 +1,22 @@
+# The big sketches that take turns on the front page, in this order.
+# drawing: a name from HERO in assets/js/sketches.js
+# note_at: where the note ends, in % from the right and % from the top of the sketch
+#          (add two more numbers to place it differently on wide screens)
+- drawing: digits
+  name: MNIST App
+  url: /projects/mnist-project
+  note: digit prediction
+  note_at: 68.6 10.9
+  shows: a handwritten 3 going through a small neural network, which answers 3
+- drawing: voice
+  name: Voice Assistant
+  url: /blog/ga_sdk-voice_rec-RasPi
+  note: a voice assistant
+  note_at: 62 17
+  shows: a microphone, a Raspberry Pi and a speaker
+- drawing: note
+  name: Jupyter
+  url: /blog/jupyter-online
+  note: work from anywhere
+  note_at: 36.4 14.5
+  shows: a notebook on a laptop, connected to a computer somewhere else

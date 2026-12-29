@@ -1,0 +1,2 @@
+{%- comment -%} A picture that is drawn in pencil and turns real when pointed at. src: the picture, pencil: light or bare (default: shaded), wipe: rub the drawing out instead {%- endcomment -%}
+<span class="pc" data-src="{{ include.src | relative_url }}"{% if include.pencil %} data-pencil="{{ include.pencil }}"{% endif %}{% if include.wipe %} data-wipe{% endif %}><canvas></canvas><canvas class="col"></canvas></span>

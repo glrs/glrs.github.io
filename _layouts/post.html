@@ -1,37 +1,11 @@
 ---
-layout: page
+layout: default
 ---
-
-<h1><b>{{ page.title }}</b></h1>
-
-<p class="post-metadata text-muted">
-  {{ page.date | date_to_long_string }} -  
-  <b>
-  {%- assign words = content | number_of_words -%}
-  {%- if words < 360 -%}
-    less than 1 min read time
-  {%- else -%}
-    {{ words | divided_by: 180 }} mins read time
-  {%- endif -%}
-  </b>
-
-  <br>
-
-  {%- if page.tags != empty -%}
-    Tags: 
-    {% for tag in page.tags %}
-    <a class="text-decoration-none no-underline" href="{{ tag | slugify | prepend:'/blog/tags#' | relative_url }}">
-      <span class="tag badge badge-pill text-primary border border-primary">{{ tag }}</span>
-    </a>
-    {% endfor %}
-  {%- endif -%}
-
-</p>
-
+{%- assign next = page.previous | default: site.posts.first -%}
+<article class="page"><h1>{{ page.title }}</h1><p class="date">{{ page.date | date: "%B %Y" }}</p><div class="text">
 {{ content }}
-
-{% if page.comments %}
-<div class="pt-5">
-  {% include blog/disqus.html %}
+{%- if page.picture_credit %}<div class="credit">{{ page.picture_credit | markdownify }}</div>{% endif %}
 </div>
-{% endif %}
+{%- if next.url != page.url %}<div class="next"><small>Next article</small>{% assign url = next.url | relative_url %}{% include go.html url=url text=next.title %}</div>{% endif %}
+{% if page.comments %}{% include disqus.html %}{% endif %}
+</article>

@@ -1,0 +1,4 @@
+# "Code on GitHub", below the articles on the Blog page: projects without an article of their own.
+- name: StackedDAE, a denoising autoencoder
+  url: https://github.com/glrs/StackedDAE
+  picture: /assets/pictures/stacked-dae.jpg
