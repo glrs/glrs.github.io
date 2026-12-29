@@ -1,17 +1,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{%- comment -%} The version changes with every build, so a saved copy of an old style or script is never mixed with a new page {%- endcomment -%}
+{%- assign v = site.time | date: '?v=%s' %}
 {% seo %}
 {% feed_meta %}
 <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}">
 <link rel="preload" href="{{ '/assets/fonts/glrs-pen.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}{{ v }}">
 <script>
 // The theme, before anything is drawn: the visitor's own choice first, then the device's
 (d=>{try{const t=localStorage.getItem('theme');if(t)d.theme=t}catch{}d.ink=(d.theme?d.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches)?'white':'black'})(document.documentElement.dataset)
 </script>
-{% for file in site.scripts %}<script defer src="{{ file | prepend: '/assets/js/' | relative_url }}"></script>
-{% endfor %}{% if page.digits %}<script defer src="{{ '/assets/js/digits.js' | relative_url }}"></script>
-{% endif %}<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+{% for file in site.scripts %}<script defer src="{{ file | prepend: '/assets/js/' | relative_url }}{{ v }}"></script>
+{% endfor %}{% if page.digits %}<script defer src="{{ '/assets/js/digits.js' | relative_url }}{{ v }}"></script>
+{% endif %}<script defer src="{{ '/assets/js/site.js' | relative_url }}{{ v }}"></script>
 {% include analytics.html %}
 </head>
