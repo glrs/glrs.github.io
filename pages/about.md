@@ -2,6 +2,8 @@
 layout: page
 title: About me
 permalink: /about/
+sketch: walk
+sketch_shows: me with a backpack, walking along a path into the woods
 ---
 Hi, I'm Tasos, a bioinformatician in Stockholm.
 
@@ -9,4 +11,4 @@ After work I make things: software, electronics, and oftentimes tinkering with w
 
 I studied computer science first and bioinformatics later on. When I'm not building something, I'm probably climbing or hiking.
 
-If something here makes you curious, or you have a related idea you'd like to explore together, say hi!
+If something here makes you curious, or you have any other reason to reach out, please say hi. I'd be happy to connect.
