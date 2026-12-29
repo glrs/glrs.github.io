@@ -28,13 +28,14 @@ class Sketch{
     for(let y=lo+gap*this.r();y<hi;y+=gap*(.75+this.r()*.5)){const xs=[];q.forEach((a,i)=>{const b=q[(i+1)%q.length];if((a[1]>y)!==(b[1]>y))xs.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))});xs.sort((a,b)=>a-b);
       for(let i=0;i+1<xs.length;i+=2){const l=xs[i+1]-xs[i];if(l<2)continue;const j=()=>(this.r()-.5)*Math.min(5,l*.12),f=o.fade?o.fade*this.r():0;
         this.line([B(xs[i]+j(),y+j()*.2),B(xs[i+1]-l*f+j(),y+j()*.2)],{w:1.3,d:.36,k:2,wob:.5,taper:.35,...o})}}return this}
+  // press(x,y), if set, says how hard the pencil presses at a point; strokes marked full ignore it
   build(){const out=[],r=this.r,box=p=>{let a=1/0,b=1/0,c=-1/0,d=-1/0;for(const[x,y]of p){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}return[a,b,c,d]},sil=this.items.map(i=>i.sil&&{p:i.sil,b:box(i.sil)});
     this.items.forEach((it,n)=>{const front=sil.slice(n+1).filter(Boolean);
       for(const s of it.s){const P=[],off=s.off?(r()-.5)*2*s.off:0,ph=r()*99,f1=.018+r()*.012;let D=0;
         for(let i=0;i+1<s.pts.length;i++){const a=s.pts[i],b=s.pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(!L)continue;const nx=-(b[1]-a[1])/L,ny=(b[0]-a[0])/L;
-          for(let t=0;t<L;t+=.8){const u=D+t,wb=(Math.sin(u*f1+ph)+Math.sin(u*f1*2.7+ph*2)*.45)*s.wob+off;P.push([a[0]+(b[0]-a[0])*t/L+nx*wb,a[1]+(b[1]-a[1])*t/L+ny*wb])}D+=L}
+          for(let t=0;t<L;t+=.8){const u=D+t,wb=(Math.sin(u*f1+ph)+Math.sin(u*f1*2.7+ph*2)*.45)*s.wob+off;P.push([a[0]+(b[0]-a[0])*t/L+nx*wb,a[1]+(b[1]-a[1])*t/L+ny*wb,a[2]==null?1:lerp(a[2],b[2],t/L)])}D+=L}
         const N=P.length,q=[],B=box(P),near=front.filter(({b})=>b[0]<=B[2]&&b[2]>=B[0]&&b[1]<=B[3]&&b[3]>=B[1]);P.forEach((p,i)=>{if(near.some(({p:f,b})=>p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3]&&inside(p,f)))return;if(s.clip&&!inside(p,s.clip))return;
-          const t=i/N,e=Math.min(1,Math.min(t,1-t)/s.taper+.22),pr=s.d*e*(.86+.14*Math.sin(i*.05+ph));q.push(p[0],p[1],pr)});
+          const t=i/N,e=Math.min(1,Math.min(t,1-t)/s.taper+.22),pr=s.d*e*(.86+.14*Math.sin(i*.05+ph))*p[2]*(this.press&&!s.full?this.press(p[0],p[1]):1);q.push(p[0],p[1],pr)});
         if(q.length)out.push({q,w:s.w,k:s.k})}});
     // rough lines first, then outlines, then shading, all from left to right so it looks like someone is drawing.
     // flow: finish the picture part by part, from left to right
