@@ -33,7 +33,7 @@ function walk(night){
   // the drawing fades in from the empty page on the left, and out at the other edges
   const soft=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
   S.even=night?1.1:.5;
-  S.press=(x,y)=>(night?1:1.3)*soft(-10,y<430?430:300,x+18*Math.sin(y*.031)+10*Math.sin(y*.083))*(1-.85*soft(800,898,x+8*Math.sin(y*.06)))*(1-.8*soft(715,778,y+10*Math.sin(x*.027)));
+  S.press=(x,y)=>(night?1:1.3)*soft(-10,y<430?430:300,x+18*Math.sin(y*.031)+10*Math.sin(y*.083))*(1-.85*soft(800,898,x+8*Math.sin(y*.06)))*(1-.8*soft(738,779,y+10*Math.sin(x*.027)));
 
   // deep in the forest: pale trunks and leaves
   S.obj();for(let i=0;i<84;i++){const t=Math.pow(r(),.75),x=lerp(60,880,t),y=402+j(8),h=pick(90,190)*(.7+t*.5),w=pick(1.4,3.4);for(const s of[0,w])S.line([[x+s,y],[x+s+j(4),y-h*.5],[x+s+j(7),y-h]],{w:1,d:pick(.24,.42),k:0,wob:.8})}
@@ -53,14 +53,14 @@ function walk(night){
   S.obj();mound([[430,446],[510,434],[590,442],[660,436]],.5);mound([[90,452],[180,438],[280,446],[350,456]],.45);mound([[40,540],[120,518],[200,530],[250,552]],.5);mound([[650,512],[730,490],[810,500],[880,492]],.55);mound([[560,640],[660,606],[770,620],[880,604]],.6);mound([[60,650],[130,628],[190,642]],.5);
   moss(640,446,230,10,.5);moss(240,452,150,9,.5,.8);moss(760,520,110,18,.6);moss(180,540,90,18,.5,.8);moss(740,640,130,28,.65,.9);moss(150,660,80,26,.55,.8);
   stone(690,466,20,13,.75,1);stone(790,500,42,30,.9,4);stone(744,516,27,18,.88,2);stone(842,548,28,19,.88,5);stone(214,498,20,12,.7,3);stone(168,622,40,25,.85,7);stone(742,640,52,33,.95,6);stone(500,596,17,10,.8,2);stone(812,676,24,14,.85,1);
-  shrub(846,464,36,.65);fern(716,480,24,.65);shrub(560,540,44,.7);fern(812,622,50,.85);fern(276,520,26,.6);shrub(120,574,40,.6);shrub(236,640,50,.7);fern(220,576,32,.65);fern(108,686,40,.7);fern(846,700,48,.85);grass(812,682,22,.7);
-  // the trail: in from the left, under my feet, and away to the right between the trees
-  const mid=curve([[40,778],[140,744],[240,716],[345,697],[455,672],[552,632],[618,580],[660,528],[700,480],[742,436]],8),side=s=>mid.map((p,i)=>{const a=mid[Math.max(0,i-1)],b=mid[Math.min(mid.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),w=(p[1]-392)*.27;return[p[0]+s*(b[1]-a[1])/l*w,p[1]-s*(b[0]-a[0])/l*w*.42]}),TL=side(1),TR=side(-1);
-  S.obj();{const bare=[...TL,...[...TR].reverse()];for(let i=0;i<3000;i++){const y=422+356*Math.pow(r(),.85),z=(y-385)/390,x=pick(16,890),hill=.6+.4*Math.sin(x*.021+y*.034)*Math.cos(x*.011-y*.027);if(inside([x,y],bare)||r()>hill)continue;const l=2.4+7.5*z;if(r()<.45)S.line([[x,y],[x+j(4),y-l*1.2]],{w:1.1,d:.36+z*.3,taper:.3,wob:.2});else S.line(curve([[x-l,y+1],[x,y-l*.35],[x+l,y+1]],4),{w:1.2,d:.34+z*.3,taper:.35,wob:.3})}}
-  for(const[c,s]of[[TL,1],[TR,-1]])for(let i=0;i<c.length-4;i+=2){const z=Math.max(.12,(c[i][1]-400)/370);if(r()<.8)S.line(c.slice(i,i+4+Math.floor(r()*2)).map(q=>[q[0]+j(9)*z,q[1]+j(6)*z]),{w:1.3,d:.4+z*.4,taper:.3,wob:1.2});
-    if(r()<.62)grass(c[i][0]+j(22)*z,c[i][1]+j(8)*z,5+19*z,.45+z*.35);if(r()<.4)moss(c[i][0]+j(20)*z,c[i][1],12*z+4,5*z+2,.55)}
+  shrub(846,464,36,.65);fern(716,480,24,.65);shrub(516,536,44,.7);fern(812,622,50,.85);fern(276,520,26,.6);shrub(120,574,40,.6);shrub(236,640,50,.7);fern(220,576,32,.65);fern(108,686,40,.7);fern(846,700,48,.85);grass(812,682,22,.7);
+  // the trail: in from the front left, under my feet, winding away to the right, past the last stone and between the trees
+  const mid=curve([[212,836],[222,784],[268,732],[345,697],[452,675],[546,646],[604,606],[602,566],[614,530],[648,500],[648,471],[664,449],[708,432]],8),side=s=>mid.map((p,i)=>{const a=mid[Math.max(0,i-1)],b=mid[Math.min(mid.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),w=(p[1]-392)*.27*(p[1]>710?.8:1);return[p[0]+s*(b[1]-a[1])/l*w,p[1]-s*(b[0]-a[0])/l*w*.42]}),TL=side(1),TR=side(-1);
+  S.obj();{const bare=[...TL,...[...TR].reverse()];for(let i=0;i<3000;i++){const y=422+356*Math.pow(r(),.85),z=(y-385)/390,x=pick(16,890),hill=.6+.4*Math.sin(x*.021+y*.034)*Math.cos(x*.011-y*.027);if(r()>(inside([x,y],bare)?.045:hill))continue;const l=2.4+7.5*z;if(r()<.45)S.line([[x,y],[x+j(4),y-l*1.2]],{w:1.1,d:.36+z*.3,taper:.3,wob:.2});else S.line(curve([[x-l,y+1],[x,y-l*.35],[x+l,y+1]],4),{w:1.2,d:.34+z*.3,taper:.35,wob:.3})}}
+  for(const[c,s]of[[TL,1],[TR,-1]])for(let i=0;i<c.length-4;i+=2){const z=Math.max(.12,(c[i][1]-400)/370);const near=c[i][1]>640&&Math.abs(c[i][0]-345)<115;if(r()<(near?.8:c[i][1]>700?.75:.5))S.line(c.slice(i,i+(near?4:3)+Math.floor(r()*2)).map(q=>[q[0]+j(near?9:15)*z,q[1]+j(near?6:9)*z]),{w:1.3,d:.4+z*.4,taper:.3,wob:1.2});
+    if(r()<.62)grass(c[i][0]+j(near?22:44)*z,c[i][1]+j(8)*z,5+19*z,.45+z*.35);if(r()<.4)moss(c[i][0]+j(20)*z,c[i][1],12*z+4,5*z+2,.55)}
   for(let i=0;i<95;i++){const k=Math.floor(Math.pow(r(),1.1)*(mid.length-1)),u=pick(.14,.86),x=lerp(TL[k][0],TR[k][0],u),y=lerp(TL[k][1],TR[k][1],u),z=Math.max(.12,(y-400)/370),l=pick(8,40)*z;S.line(curve([[x-l,y+j(4)*z],[x,y+j(5)*z],[x+l,y-l*.1]]),{w:1.2,d:.36+z*.14,taper:.4,wob:1})}
-  for(const p of[[[640,590],[606,584],[572,596]]]){const c=curve(p,9);S.line(c,{w:1.7,d:.75,taper:.2,wob:1.4});S.line(c.map(q=>[q[0]+2,q[1]+5]),{w:1.3,d:.5,taper:.2,wob:1.4});S.hatch([...c.map(q=>[q[0],q[1]+5]),...[...c].reverse().map(q=>[q[0]+4,q[1]+10])],.1,3,{d:.4})}
+  for(const p of[[[646,600],[610,592],[574,602]]]){const c=curve(p,9);S.line(c,{w:1.7,d:.75,taper:.2,wob:1.4});S.line(c.map(q=>[q[0]+2,q[1]+5]),{w:1.3,d:.5,taper:.2,wob:1.4});S.hatch([...c.map(q=>[q[0],q[1]+5]),...[...c].reverse().map(q=>[q[0]+4,q[1]+10])],.1,3,{d:.4})}
   for(let i=0;i<12;i++){const x=pick(440,560),y=pick(652,690),q=pick(2.5,5);S.line(curve([[x-q,y],[x,y-q*.6],[x+q,y],[x,y+q*.5],[x-q,y]],4),{w:1.1,d:.55,wob:.2})}
   // me: a pencil drawing traced into strokes. Two letters each for x and y, one for the pressure
   const X=338,Y=706,K=3.3,AB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',n1=c=>AB.indexOf(c),n2=(t,i)=>(n1(t[i])*64+n1(t[i+1]))/20-60,read=(t,n)=>{const o=[];for(let i=0;i<t.length;i+=n)o.push([X+n2(t,i)*K,Y-n2(t,i+2)*K,n>4?n1(t[i+4])/63:1]);return o};
@@ -72,7 +72,7 @@ function walk(night){
   if(!night)strokes(ME.cross,1.1,2,v=>.06+Math.pow(v,1.15)*1.3);
   // short curls on top: small open loops, row by row
   for(const[v,a,b,n]of[[94.4,-5.2,5.6,8],[96.1,-5.3,7,9],[97.8,-4.6,6.9,8],[99.3,-2.9,5.2,6]])for(let i=0;i<n;i++){const u=lerp(a,b,i/(n-1))+j(.7),q=v+j(.8)-(u>4?(u-4)*.25:0),R=pick(.75,1.1),t0=r()*TAU,dir=r()<.5?-1:1,c=[];for(let k=0;k<=9;k++){const e=t0+dir*k*.62,m=R*(1-k*.06);c.push([X+(u+Math.cos(e)*m)*K,Y-(q+Math.sin(e)*m*.9)*K])}S.line(curve(c,3),{w:night?1:1.25,d:night?.4:1.05,wob:0,taper:.15,k:2,full:1})}
-  S.obj();for(const[x,y,h]of[[262,752,22],[300,758,24],[452,732,20],[180,690,14],[610,736,26],[540,752,24]])grass(x,y,h,.75);
+  S.obj();for(const[x,y,h]of[[356,756,20],[338,774,24],[452,732,20],[180,690,14],[610,736,26],[540,752,24]])grass(x,y,h,.75);
   for(const it of S.items)for(const s of it.s)if(!s.full)s.w*=night?.95:1.18;
   return S}
 DRAW.walk=walk;
