@@ -38,6 +38,7 @@ button.go{border:0;background:none;color:inherit;cursor:pointer}
 .explore{position:absolute;right:calc(100% - .28em);top:clamp(72px,9vh + 28px,148px);margin:0;z-index:1}}
 .show{display:block;container-type:inline-size;position:relative;text-decoration:none}.show canvas{width:100%;aspect-ratio:1100/660}
 .note{position:absolute;right:var(--x);top:var(--y);white-space:nowrap;font-size:clamp(20px,3.7cqw,46px);line-height:1;transform:translateY(-50%);transition:opacity .4s}.show:hover .note{text-decoration:underline}
+.show[href$=giggleland] .note{font-size:clamp(16.5px,3.7cqw,46px)}
 .turns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 clamp(16px,2.4vw,36px);margin-top:6px}
 .turns button{position:relative;border:0;background:none;color:var(--soft);cursor:pointer;font-size:clamp(23px,1.9vw,28px);line-height:44px;padding:0}.turns [aria-pressed=true]{color:var(--ink)}
 .turns .u{bottom:2px}.turns [data-hero]:not([aria-pressed=true]):not(:hover) .u{opacity:0}.turns .hold{width:44px;height:44px;display:grid;place-items:center}.hold .b,.hold.off .a{display:none}.hold.off .b{display:inline}
@@ -64,6 +65,10 @@ section.part{padding-top:clamp(88px,11vw,190px)}
 .pad{touch-action:none;cursor:crosshair}
 .ask{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--soft);font-size:34px}
 .acts{display:flex;gap:28px;flex-wrap:wrap}
+
+/* A game: its picture, or the game itself once it is started */
+.stage{position:relative;aspect-ratio:16/9;max-height:80vh;background:#1c1029}.stage>span{position:absolute;inset:0;display:grid;place-items:center;color:#ffeba8;font-size:34px}.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.text .game{margin:32px 0 40px}.wide .game{margin:22px 0 24px}.wide .game .pic{margin:0}.game .acts{margin-top:6px}.game .pic{cursor:pointer}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center}
 .split canvas.draw{width:100%;aspect-ratio:900/560}

@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{%- comment -%} A game that runs on its page. game: its HTML file, article: where to read about it. A link that ends in #play starts it at once {%- endcomment -%}
+<article class="page wide"><h1>{{ page.title }}</h1>
+{% include game.html title=page.title file=page.game image=page.image line=page.image_line pencil=page.pencil %}
+<div class="text">
+{{ content }}
+</div>
+{% if page.article %}{% assign url = page.article | relative_url %}{% include go.html url=url text="Read how it was made" %}{% endif %}
+</article>

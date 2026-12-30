@@ -16,12 +16,15 @@ The text, in Markdown.
 ```
 
 - `image` is an ordinary picture, wider than tall, about 1000 pixels wide. The site draws it in pencil and shows the real one when it is pointed at. It is also the picture in link previews.
+- `image_line`, if set, is a calmer copy of the picture that only the pencil uses.
 - `pencil: light` draws the picture with only a few strokes. This suits busy pictures.
 - `published: false` keeps an article off the site. Anyone can still read the file here on GitHub.
 
 ## Add something to the playground
 
 Add a text file to `_projects` with a `title`, a `description` and an `image`. It gets a page of its own and a place on the front page. The page can hold any HTML.
+
+A game that is one HTML file can run on its page: use `layout: game` and give the file as `game`. `_projects/GiggleLand.md` is an example. To update GiggleLand itself, replace `assets/giggleland/giggleland.html` with the new `index.html` from its own repository.
 
 ## Change the rest
 

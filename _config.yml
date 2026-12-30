@@ -24,6 +24,9 @@ defaults:
     values: {layout: page}
   - scope: {path: "", type: posts}
     values: {layout: post, comments: true}
+  # the game file is part of a page, not a page of its own
+  - scope: {path: assets/giggleland}
+    values: {sitemap: false}
 
 # Drawing scripts used on every page, in this order (files in assets/js)
 scripts: [pencil.js, drawings.js, sketches.js, picture.js]
