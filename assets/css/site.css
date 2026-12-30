@@ -68,7 +68,10 @@ section.part{padding-top:clamp(88px,11vw,190px)}
 
 /* A game: its picture, or the game itself once it is started */
 .stage{position:relative;aspect-ratio:16/9;max-height:80vh;background:#1c1029}.stage>span{position:absolute;inset:0;display:grid;place-items:center;color:#ffeba8;font-size:34px}.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.text .game{margin:32px 0 40px}.wide .game{margin:22px 0 24px}.wide .game .pic{margin:0}.game .acts{margin-top:6px}.game .pic{cursor:pointer}
+.text .game{margin:32px 0 40px}.wide .game{margin:22px 0 24px}.game .acts{margin-top:6px}
+.cover{position:relative;display:block}.cover img{display:block;width:100%;height:auto}
+.cover svg{position:absolute;left:50%;top:50%;width:clamp(84px,17%,150px);transform:translate(-50%,-50%);filter:drop-shadow(0 3px 12px #0007);transition:transform .2s}.cover:hover svg{transform:translate(-50%,-50%) scale(1.08)}
+.cover circle{fill:#1c1029e6;stroke:#fff;stroke-width:5}.cover path{fill:#fff;stroke:#fff;stroke-width:5;stroke-linejoin:round}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center}
 .split canvas.draw{width:100%;aspect-ratio:900/560}

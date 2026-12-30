@@ -18,7 +18,7 @@ Before putting GiggleLand aside for the second time, I asked Codex whether it fe
 
 By the time I got around to writing it, I had tried one more model and the game was finished.
 
-Here’s how it turned out. You might want to turn the sound on. :)
+See how it turned out. You can also play it further down in the article. :)
 
 <video controls playsinline preload="metadata" poster="/assets/giggleland/trailer.jpg" style="width: 100%; height: auto" src="/assets/giggleland/trailer.mp4" aria-label="GiggleLand gameplay with sound and music"></video>
 
@@ -114,7 +114,7 @@ From my end, Astra had essentially finished GiggleLand in one shot.
 
 I let Astra pick how to go about finishing the game. It read through everything. One of the things it found was that at the very beginning I had requested that the game is playable through my GitHub page. A Python game needs to be hosted somewhere else (e.g. on streamlit.io), which adds extra complications. When Astra picked JavaScript, it enabled the entire game to fit in a single HTML file, which you can now play directly on this page, or download and play it locally, offline, in your browser. The code is on [GitHub](https://github.com/glrs/GiggleLand).
 
-{% include game.html title="GiggleLand" file="/assets/giggleland/giggleland.html" image="/assets/pictures/giggleland.jpg" line="/assets/pictures/giggleland-line.jpg" pencil="light" %}
+{% include game.html title="GiggleLand" file="/assets/giggleland/giggleland.html" cover="/assets/giggleland/cover.jpg" %}
 
 So if the question is whether I finished the very **Python** game I started in 2023, the answer is no. I never resolved the sound issue in the Pygame version.
 
