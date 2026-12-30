@@ -1,9 +1,9 @@
 ---
 layout: default
 ---
-{%- comment -%} A game that runs on its page. game: its HTML file, article: where to read about it. A link that ends in #play starts it at once {%- endcomment -%}
+{%- comment -%} A game that runs on its page. game: its HTML file, cover: the picture that starts it, article: where to read about it. A link that ends in #play starts it at once {%- endcomment -%}
 <article class="page wide"><h1>{{ page.title }}</h1>
-{% include game.html title=page.title file=page.game image=page.image line=page.image_line pencil=page.pencil %}
+{% include game.html title=page.title file=page.game cover=page.cover %}
 <div class="text">
 {{ content }}
 </div>

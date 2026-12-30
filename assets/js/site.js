@@ -82,7 +82,7 @@ const pads=[...document.querySelectorAll('.box')].map(box=>{const pad=box.queryS
 const fitPads=()=>pads.forEach(f=>f());
 
 // Games: the file loads only when someone presses play. On a phone it opens by itself, where it can fill the screen.
-for(const box of document.querySelectorAll('.game')){const cover=box.querySelector('.pic'),stage=box.querySelector('.stage'),start=box.querySelector('.go[data-start]'),stop=box.querySelector('[data-stop]'),phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
+for(const box of document.querySelectorAll('.game')){const cover=box.querySelector('.cover'),stage=box.querySelector('.stage'),start=box.querySelector('.go[data-start]'),stop=box.querySelector('[data-stop]'),phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
   const play=on=>{stage.hidden=stop.hidden=!on;cover.hidden=start.hidden=on;stage.replaceChildren();if(on){const f=Object.assign(document.createElement('iframe'),{title:box.dataset.title,allow:'fullscreen; autoplay',src:cover.href});f.onload=()=>f.focus();stage.append(Object.assign(document.createElement('span'),{className:'hand',textContent:'Opening the game'}),f);stage.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}marks();if(!on)start.focus({preventScroll:true})};
   for(const a of[cover,start])a.addEventListener('click',e=>{if(phone||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();play(true)});stop.onclick=()=>play(false);
   const now=()=>{if(location.hash!=='#play')return;history.replaceState(null,'',location.pathname);if(phone)location.href=cover.href;else play(true)};addEventListener('hashchange',now);now()}
