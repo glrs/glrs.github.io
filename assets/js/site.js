@@ -16,8 +16,8 @@ const draws=[...document.querySelectorAll('canvas[data-draw]')].map(c=>({c,p:0,t
 // Pictures: a pencil drawing that turns into the real thing while it is pointed at, focused, or (on a touch screen) in the middle of the screen
 // data-src is the picture, data-pencil how it is drawn: 'full' (shaded, the usual), 'light' (a few open strokes) or 'bare' (outlines only)
 const noHover=matchMedia('(hover:none)').matches;
-const pics=[...document.querySelectorAll('.pc')].map(el=>{const img=Object.assign(new Image(),{src:el.dataset.src}),col=el.querySelector('.col'),o={el,img,col,to:0,wipe:'wipe'in el.dataset,on:el.closest('.pic,.th')},key=el.closest('a')||o.on;
-  draws.push({c:el.querySelector('canvas'),p:0,t:0,pic:o});img.onload=()=>wake();
+const pics=[...document.querySelectorAll('.pc')].map(el=>{const img=Object.assign(new Image(),{src:el.dataset.src}),line=el.dataset.line?Object.assign(new Image(),{src:el.dataset.line}):img,col=el.querySelector('.col'),o={el,img,line,col,to:0,wipe:'wipe'in el.dataset,on:el.closest('.pic,.th')},key=el.closest('a')||o.on;
+  draws.push({c:el.querySelector('canvas'),p:0,t:0,pic:o});img.onload=line.onload=()=>wake();
   if(!noHover){o.on.addEventListener('pointerenter',()=>reveal(o,1));o.on.addEventListener('pointerleave',()=>o.keep||reveal(o,0))}
   key.addEventListener('focusin',()=>key.matches(':focus-visible')&&reveal(o,1));key.addEventListener('focusout',()=>o.keep||reveal(o,0));return o});
 function reveal(o,to){if(o.to===to)return;o.to=to;paint(o);o.el.classList.toggle('real',!!to)}
@@ -38,7 +38,7 @@ addEventListener('scroll',middle,{passive:true});
 let last=0,busy=false;
 function tick(now){busy=false;const dt=Math.min(50,now-last||16);last=now;let more=false;
   for(const d of draws){if(!d.c.clientWidth||d.p>=1)continue;const r=d.c.getBoundingClientRect(),H=innerHeight;if(r.top>H*.92||r.bottom<0)continue;
-    if(!d.s){if(d.pic){if(!d.pic.img.naturalWidth)continue;const w=d.c.clientWidth,q=d.c.clientHeight/w,st=d.pic.el.dataset.pencil||'full';const W=w>400?Math.round(Math.min(1100,Math.max(820,w*1.5))):Math.round(Math.max(290,w*1.5)),h=Math.round(W*q);d.s=new Sheet(d.c,st==='full'?drawPicture(d.pic.img,W>500?820:W,Math.round((W>500?820:W)*q)):roughPicture(d.pic.img,W,h,st==='bare'?0:1))}else d.s=new Sheet(d.c,DRAW[d.c.dataset.draw](root.dataset.ink==='white'))}
+    if(!d.s){if(d.pic){if(!d.pic.img.naturalWidth||!d.pic.line.naturalWidth)continue;const w=d.c.clientWidth,q=d.c.clientHeight/w,st=d.pic.el.dataset.pencil||'full';const W=w>400?Math.round(Math.min(1100,Math.max(820,w*1.5))):Math.round(Math.max(290,w*1.5)),h=Math.round(W*q);d.s=new Sheet(d.c,st==='full'?drawPicture(d.pic.img,W>500?820:W,Math.round((W>500?820:W)*q)):roughPicture(d.pic.line,W,h,st==='bare'?0:1))}else d.s=new Sheet(d.c,DRAW[d.c.dataset.draw](root.dataset.ink==='white'))}
     d.t+=dt;const scroll=(H*.92-r.top)/(H*.62+r.height*.35),goal=still?1:Math.min(1,Math.max(scroll*.9,d.t/(d.pic?r.width>400?4600:2600:r.width>400?4200:1500)));
     d.p=still?1:Math.min(goal,d.p+dt/(d.pic?2400:900));d.s.to(d.p);if(d.p<1)more=true;else if(d.pic){paint(d.pic);middle()}}
   if(more)wake()}
@@ -48,12 +48,12 @@ addEventListener('scroll',wake,{passive:true});
 // The big sketches take turns: one is drawn, stays a while, and is rubbed out for the next.
 // They wait while pointed at, focused or out of sight, and stop for good once a visitor picks one or presses pause.
 const box=document.querySelector('.desk');
-if(box){const HOLD=5000,DRAWN=3400,RUB=850,show=box.querySelector('.show'),cv=show.querySelector('canvas'),note=show.querySelector('.note'),hold=box.querySelector('.hold'),btns=[...box.querySelectorAll('[data-hero]')],made={};
+if(box){const HOLD=5000,DRAWN=3400,RUB=850,show=box.querySelector('.show'),cv=show.querySelector('canvas'),note=show.querySelector('.note'),hold=box.querySelector('.hold'),btns=[...box.querySelectorAll('[data-hero]')],made={},traces=btns.map(b=>b.dataset.traces&&Object.assign(new Image(),{src:b.dataset.traces}));
   let at=0,next=0,mode='draw',t=0,sheet=null,seen=false,off=still||btns.length<2,over=false,run=false,prev=0;
   const label=()=>{hold.classList.toggle('off',off);hold.setAttribute('aria-label',off?'Let the sketches take turns':'Pause the sketches')};
   const begin=()=>{const b=btns[at],d=b.dataset;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));show.href=d.href;show.setAttribute('aria-label',`${b.textContent}: ${d.note}. ${d.alt}`);note.textContent=d.note;d.at.split(' ').forEach((v,i)=>note.style.setProperty('--'+'xyXY'[i],v+'%'));note.style.opacity=0;sheet=null;t=0;mode='draw'};
   const frame=now=>{run=false;if(!seen||!cv.clientWidth||document.hidden)return;const dt=Math.min(50,Math.max(0,now-prev));prev=now;
-    if(mode==='draw'){if(!sheet){const k=btns[at].dataset.hero;cv.getContext('2d').clearRect(0,0,cv.width,cv.height);sheet=new Sheet(cv,made[k]||(made[k]=HERO[k]().build()))}
+    if(mode==='draw'){if(!sheet){const k=btns[at].dataset.hero,img=traces[at];if(img&&!img.naturalWidth&&!img.complete)return go();if(img&&!img.naturalWidth){at=next=(at+1)%btns.length;begin();return go()}cv.getContext('2d').clearRect(0,0,cv.width,cv.height);sheet=new Sheet(cv,made[k]||(made[k]=HERO[k](img).build()))}
       t+=dt;const p=still?1:Math.min(1,t/(sheet.len||DRAWN));sheet.to(p);if(t>1000||still)note.style.opacity=1;if(p>=1){mode='hold';t=0}}
     else if(mode==='hold'){if(next!==at){mode='rub';t=0;note.style.opacity=0}else if(off)return;else if(!over&&!box.querySelector(':focus-visible')&&(t+=dt)>HOLD){next=(at+1)%btns.length}}
     else{t+=dt;const g=cv.getContext('2d');if(still||t>=RUB){at=next;begin()}else{g.globalCompositeOperation='destination-out';rub(g,cv.width,cv.height,t/RUB);g.globalCompositeOperation='source-over'}}
@@ -80,6 +80,12 @@ const pads=[...document.querySelectorAll('.box')].map(box=>{const pad=box.queryS
   for(const k of['pointerup','pointercancel'])pad.addEventListener(k,()=>at=null);
   area.querySelector('.rub').onclick=()=>{fit();g.clearRect(0,0,pad.width,pad.height);strokes=[];ask.hidden=false;guess()};say.dataset.t=say.textContent;return fit});
 const fitPads=()=>pads.forEach(f=>f());
+
+// Games: the file loads only when someone presses play. On a phone it opens by itself, where it can fill the screen.
+for(const box of document.querySelectorAll('.game')){const cover=box.querySelector('.pic'),stage=box.querySelector('.stage'),start=box.querySelector('.go[data-start]'),stop=box.querySelector('[data-stop]'),phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
+  const play=on=>{stage.hidden=stop.hidden=!on;cover.hidden=start.hidden=on;stage.replaceChildren();if(on){const f=Object.assign(document.createElement('iframe'),{title:box.dataset.title,allow:'fullscreen; autoplay',src:cover.href});f.onload=()=>f.focus();stage.append(Object.assign(document.createElement('span'),{className:'hand',textContent:'Opening the game'}),f);stage.scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}marks();if(!on)start.focus({preventScroll:true})};
+  for(const a of[cover,start])a.addEventListener('click',e=>{if(phone||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();play(true)});stop.onclick=()=>play(false);
+  const now=()=>{if(location.hash!=='#play')return;history.replaceState(null,'',location.pathname);if(phone)location.href=cover.href;else play(true)};addEventListener('hashchange',now);now()}
 
 const sizeWatch=new ResizeObserver(()=>{if(innerWidth<200)return;marks();fitPads();pics.forEach(o=>o.key&&paint(o));draws.forEach(d=>d.s?.size());wake()});sizeWatch.observe(document.body);
 document.fonts?.ready.then(marks);marks();fitPads();wake();

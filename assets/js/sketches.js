@@ -1,6 +1,22 @@
-// The big sketches on the front page, 1100 x 660. Which ones are shown, in which order, is the HERO list in build.py.
+// The big sketches on the front page, 1100 x 660. Which ones are shown, in which order, is set in _data/sketches.yml.
 const heroShadow=(S,P,pts,g=5,d=.3)=>{S.obj();S.hatch(pts.map(p=>P(p)),-.12,g,{d,w:1.6,fade:.14})};
 const arrow=(S,p)=>{const c=curve(p),e=c.at(-1),b=c.at(-9),a=Math.atan2(e[1]-b[1],e[0]-b[0]);S.obj();S.line(c,{w:1.6,d:.85,taper:.05,k:4});S.line([a+2.6,a-2.6].map(t=>[e[0]+Math.cos(t)*17,e[1]+Math.sin(t)*17]).toSpliced(1,0,e),{w:1.6,d:.85,taper:.05,k:4})};
+// Strokes of a traced picture as lines in another sketch
+const traced=(S,sk,map,keep,o)=>{for(const s of sk.list){let run=[],pr=0;const end=()=>{if(run.length>2)S.line(run,{w:s.w*o.w,d:Math.min(1,pr/run.length*o.d),wob:.12,taper:.04,k:o.k});run=[];pr=0};
+  for(let i=0;i<s.q.length;i+=3){const p=[s.q[i]/sk.w,s.q[i+1]/sk.h];if(keep(p)){run.push(map(p));pr+=s.q[i+2]}else end()}end()}};
+
+// Giggle jumps out of the laptop, after the Gigglestone
+function heroGiggle(img){
+  const S=desk('laptop',1100,660,1500,470,392,11,{x:-25,y:-14,r:.1,blank:1}),V=S.V,sk=roughPicture(img,1000,625,1);
+  const body=[[.585,.29],[.61,.22],[.65,.16],[.70,.11],[.77,.09],[.83,.12],[.86,.165],[.895,.155],[.90,.2],[.925,.24],[.905,.275],[.91,.35],[.885,.41],[.985,.385],[.985,.44],[.95,.49],[.915,.545],[.86,.53],[.86,.6],[.815,.625],[.86,.7],[.86,.78],[.82,.8],[.79,.75],[.74,.735],[.66,.705],[.635,.71],[.595,.765],[.555,.755],[.51,.64],[.53,.58],[.6,.575],[.62,.52],[.58,.51],[.54,.495],[.515,.43],[.53,.36],[.575,.33],[.6,.385],[.625,.38],[.61,.34]];
+  const orb=ring(t=>[.541+Math.cos(t)*.05,.26+Math.sin(t)*.088],30),any=p=>inside(p,body)||inside(p,orb);
+  traced(S,sk,p=>V(p[0],1-p[1]),p=>!any(p)&&p[0]>.012&&p[0]<.988&&p[1]>.015&&p[1]<.985&&!(p[0]>.47&&p[1]<.79),{w:.8,d:.8,k:1});
+  // mirrored, so that Giggle leaps away from the screen
+  const M=p=>[1000-(p[0]-.48)*1040,22+p[1]*650];
+  S.obj();for(const[a,b,c]of[[[352,300],[392,268],[436,250]],[[362,352],[400,326],[446,312]],[[392,404],[424,386],[460,378]]])S.line(curve([a,b,c]),{w:1.5,d:.7,taper:.3,k:3});
+  S.obj(body.map(M));traced(S,sk,M,p=>inside(p,body),{w:1.25,d:1.08,k:3});S.obj(orb.map(M));traced(S,sk,M,p=>inside(p,orb),{w:1.1,d:1,k:3});
+  arrow(S,[[232,72],[254,76],[266,96],[266,144]]);return S}
+
 // A handwritten number goes in, ten answers come out
 const DIGIT=[[[[.5,.08],[.24,.22],[.2,.6],[.42,.92],[.7,.78],[.76,.38],[.5,.08]]],[[[.36,.26],[.54,.08],[.52,.92]]],[[[.24,.26],[.46,.08],[.72,.24],[.56,.54],[.22,.9],[.78,.88]]],[[[.24,.16],[.5,.07],[.71,.22],[.62,.39],[.42,.46]],[[.42,.46],[.66,.52],[.75,.7],[.56,.91],[.22,.84]]],[[[.56,.08],[.2,.62],[.8,.6]],[[.62,.4],[.58,.94]]],[[[.72,.1],[.34,.1],[.28,.44],[.6,.42],[.72,.7],[.48,.92],[.22,.82]]],[[[.62,.08],[.32,.4],[.26,.76],[.5,.93],[.7,.72],[.5,.54],[.3,.68]]],[[[.22,.12],[.76,.1],[.42,.92]]],[[[.66,.2],[.42,.08],[.32,.28],[.68,.64],[.5,.92],[.28,.72],[.68,.32],[.66,.2]]],[[[.7,.28],[.44,.1],[.28,.34],[.5,.5],[.7,.28],[.66,.6],[.54,.93]]]];
 function heroDigits(){
@@ -56,4 +72,4 @@ function heroNotebook(){
   // the line between them
   S.obj();{const c=curve([[506,300],[560,236],[640,206],[730,214],[790,250]],26);for(let i=0;i+7<c.length;i+=12)S.line(c.slice(i,i+8),{w:2,d:.95,taper:.12,k:3});const h=(p,a)=>{for(const s of[2.55,-2.55])S.line([p,[p[0]+Math.cos(a+s)*20,p[1]+Math.sin(a+s)*20]],{w:1.9,d:.95,taper:.1,k:3})};h(c[0],Math.PI*.71);h(c.at(-1),.6)}
   arrow(S,[[712,96],[736,102],[742,124],[726,176]]);return S}
-const HERO={digits:heroDigits,voice:heroVoice,note:heroNotebook,};
+const HERO={giggle:heroGiggle,digits:heroDigits,voice:heroVoice,note:heroNotebook,};

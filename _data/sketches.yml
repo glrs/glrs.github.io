@@ -2,6 +2,14 @@
 # drawing: a name from HERO in assets/js/sketches.js
 # note_at: where the note ends, in % from the right and % from the top of the sketch
 #          (add two more numbers to place it differently on wide screens)
+# traces: a picture that the drawing needs, if any
+- drawing: giggle
+  name: GiggleLand
+  url: /projects/giggleland
+  note: a game I made
+  note_at: 80 10.9
+  traces: /assets/pictures/giggleland-line.jpg
+  shows: a laptop with GiggleLand on the screen and Giggle jumping out of it
 - drawing: digits
   name: MNIST App
   url: /projects/mnist-project
@@ -14,9 +22,3 @@
   note: a voice assistant
   note_at: 62 17
   shows: a microphone, a Raspberry Pi and a speaker
-- drawing: note
-  name: Jupyter
-  url: /blog/jupyter-online
-  note: work from anywhere
-  note_at: 36.4 14.5
-  shows: a notebook on a laptop, connected to a computer somewhere else

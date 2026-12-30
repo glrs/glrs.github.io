@@ -1,2 +1,2 @@
 {%- comment -%} One line of a list: picture, title and a small line below. level: the heading level {%- endcomment -%}
-<li><a href="{{ include.url }}"><span class="th">{% if include.picture %}{% include picture.html src=include.picture pencil=include.pencil %}{% endif %}</span><span><h{{ include.level }}>{{ include.title }}</h{{ include.level }}><p>{{ include.small }}</p></span></a><canvas class="r"></canvas></li>
+<li><a href="{{ include.url }}"><span class="th">{% if include.picture %}{% include picture.html src=include.picture line=include.line pencil=include.pencil %}{% endif %}</span><span><h{{ include.level }}>{{ include.title }}</h{{ include.level }}><p>{{ include.small }}</p></span></a><canvas class="r"></canvas></li>
