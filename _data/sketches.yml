@@ -3,6 +3,12 @@
 # note_at: where the note ends, in % from the right and % from the top of the sketch
 #          (add two more numbers to place it differently on wide screens)
 # traces: a picture that the drawing needs, if any
+- drawing: stop
+  name: Sproutreel
+  url: /blog/sproutreel
+  note: a timelapse maker
+  note_at: 63.3 5.2 100.6 56
+  shows: photos of a growing plant landing on a stack, then playing as a video
 - drawing: giggle
   name: GiggleLand
   url: /projects/giggleland
@@ -10,12 +16,6 @@
   note_at: 80 10.9
   traces: /assets/pictures/giggleland-line.jpg
   shows: a laptop with GiggleLand on the screen and Giggle jumping out of it
-- drawing: stop
-  name: Sproutreel
-  url: /blog/sproutreel
-  note: a timelapse maker
-  note_at: 63.3 5.2 100.6 56
-  shows: photos of a growing plant landing on a stack, then playing as a video
 - drawing: digits
   name: MNIST App
   url: /projects/mnist-project
