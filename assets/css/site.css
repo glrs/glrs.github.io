@@ -101,6 +101,12 @@ section.part{padding-top:clamp(88px,11vw,190px)}
 .text pre{margin:0 0 24px;padding:16px 18px;background:var(--code);border-radius:3px;overflow-x:auto;line-height:1.55}
 .text pre code{padding:0;background:none;overflow-wrap:normal;font-size:15px}
 .text a{overflow-wrap:anywhere}.text img{max-width:100%}.text hr{border:0;border-top:1px solid var(--soft);margin:36px 0}
+/* Pictures and videos in an article, the small line below them, and tables (which scroll sideways on phones) */
+.text img,.text video{display:block;max-width:100%;height:auto;margin-inline:auto}.text .emoji{display:inline;height:1.2em}
+.text video{width:100%}.text .text-muted{color:var(--soft)}.text .text-center{text-align:center;line-height:1.5}
+.text p:has(>img:only-child),.text video{margin-bottom:10px}.text .text-center{margin-bottom:32px}
+.text table{display:block;width:max-content;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:0 0 24px;font-size:17px;line-height:1.5}
+.text th,.text td{text-align:left;vertical-align:top;padding:10px 24px 10px 0;border-bottom:1px solid color-mix(in srgb,var(--soft) 45%,transparent)}.text th{font-weight:600}
 .text blockquote{margin:0 0 20px;padding-left:20px;border-left:1px solid var(--soft);color:var(--soft)}
 .next{margin-top:56px}.next small{display:block;color:var(--soft);font-size:16px}.next .go{margin:0}
 .wide{width:min(1180px,100% - 40px)}.wide .pic{aspect-ratio:16/9;margin:22px 0 20px;max-height:72vh}
