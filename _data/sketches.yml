@@ -10,15 +10,15 @@
   note_at: 80 10.9
   traces: /assets/pictures/giggleland-line.jpg
   shows: a laptop with GiggleLand on the screen and Giggle jumping out of it
+- drawing: stop
+  name: Sproutreel
+  url: /blog/sproutreel
+  note: a timelapse maker
+  note_at: 63.3 5.2 100.6 56
+  shows: photos of a growing plant landing on a stack, then playing as a video
 - drawing: digits
   name: MNIST App
   url: /projects/mnist-project
   note: digit prediction
   note_at: 68.6 10.9
   shows: a handwritten 3 going through a small neural network, which answers 3
-- drawing: voice
-  name: Voice Assistant
-  url: /blog/ga_sdk-voice_rec-RasPi
-  note: a voice assistant
-  note_at: 62 17
-  shows: a microphone, a Raspberry Pi and a speaker

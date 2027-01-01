@@ -72,4 +72,54 @@ function heroNotebook(){
   // the line between them
   S.obj();{const c=curve([[506,300],[560,236],[640,206],[730,214],[790,250]],26);for(let i=0;i+7<c.length;i+=12)S.line(c.slice(i,i+8),{w:2,d:.95,taper:.12,k:3});const h=(p,a)=>{for(const s of[2.55,-2.55])S.line([p,[p[0]+Math.cos(a+s)*20,p[1]+Math.sin(a+s)*20]],{w:1.9,d:.95,taper:.1,k:3})};h(c[0],Math.PI*.71);h(c.at(-1),.6)}
   arrow(S,[[712,96],[736,102],[742,124],[726,176]]);return S}
-const HERO={giggle:heroGiggle,digits:heroDigits,voice:heroVoice,note:heroNotebook,};
+// Sproutreel as stop motion: photos of a growing plant land on a stack, then stop stacking and simply play as a video.
+class StopMotion{
+  static live=true; // it moves, so it draws on the page itself instead of handing over strokes
+  constructor(cv){Object.assign(this,{cv,w:1100,h:660,pw:660,ph:496,len:8900,p:0});
+    // when each photo lands: slowly at first, then faster and straighter
+    this.land=[1250,1950,2550,3060,3490,3850,4150,4400,4610,4780,4930,5070];this.start=5330;this.step=105;this.frames=30;
+    const r=rng(12);this.pose=this.land.map((_,i)=>{const k=i===this.land.length-1?0:Math.max(.45,Math.pow(1-i/(this.land.length-1),.8));return i?[(r()-.5)*90*k,r()*22*k,(r()-.5)*.13*k]:[-26,12,-.055]});this.size()}
+  growth(i){return i/(this.land.length+this.frames)}               // photos and video frames share one steady growth
+  canvas(w,h){const c=document.createElement('canvas');c.width=Math.round(w*this.s);c.height=Math.round(h*this.s);return c}
+  size(){const w=this.cv.clientWidth;if(!w||w===this.cw)return;this.cw=w;this.as=0;const d=Math.min(2,devicePixelRatio||1);this.s=w*d/this.w;this.cv.width=Math.round(w*d);this.cv.height=Math.round(this.h*this.s);this.g=this.cv.getContext('2d');
+    this.pile=this.canvas(this.w,this.h);this.potC=null;this.n=-1;this.f=-1;this.top=null;this.sheet=null;const p=this.p;this.p=-1;this.to(p)}
+  ink(sk,w,h){const c=this.canvas(w,h),q=Object.create(Sheet.prototype);Object.assign(q,{sk:sk.build(),s:this.s,g:c.getContext('2d'),i:0,j:0,p:0,cv:c});return q}
+  pot(){if(this.potC)return this.potC;const S=new Sketch(660,496,3),E=(y,rx,ry,a=0,b=TAU)=>ring(t=>[330+Math.cos(t)*rx,y+Math.sin(t)*ry],40,a,b);
+    S.line([[34,416],[250,413],[626,417]],{d:.3,k:0});S.hatch([[270,436],[420,430],[540,440],[470,458],[300,458]],-.1,4.5,{d:.36,fade:.2});
+    const lip=E(338,82,17),low=E(364,82,17,0,Math.PI),neck=E(366,70,14,0,Math.PI),base=E(444,50,10,0,Math.PI),body=[...neck,...[...base].reverse()],rim=[...E(338,82,17,0,Math.PI),...[...low].reverse()];
+    S.loop(lip,{w:1.7,d:.95});S.hatch(E(341,73,12),.15,3,{d:.6});S.hatch(E(341,73,12),-.6,4,{d:.45});
+    S.obj(body);S.line(base,{w:1.8,d:.95,taper:.03});S.edge(neck[0],base[0],{w:1.7,d:.95,over:0});S.edge(neck.at(-1),base.at(-1),{w:1.7,d:.95,over:0});S.hatch(body,1.45,5,{d:.34});S.hatch([...neck.slice(0,20),...base.slice(0,20).reverse()],1.35,3.6,{d:.5});
+    S.obj(rim);S.line(E(338,82,17,0,Math.PI),{w:1.6,d:.9,taper:.02});S.line(low,{w:1.8,d:.95,taper:.03});S.edge([412,338],[412,364],{w:1.7,d:.95,over:0});S.edge([248,338],[248,364],{w:1.7,d:.95,over:0});S.hatch([...E(338,82,17,0,1.5),...E(364,82,17,0,1.5).reverse()],1.5,3.6,{d:.46});
+    const q=this.ink(S,660,496);q.to(1);return this.potC=q.cv}
+  plant(g,frame){const S=new Sketch(660,496,5);S.poly([[5,5],[655,5],[655,491],[5,491]],{w:1.8,d:.95,over:0});if(frame)S.poly([[24,24],[636,24],[636,472],[24,472]],{w:1.1,d:.55,over:0});
+    const H=258*Math.pow(g,.85),X=y=>330+Math.sin(y/258*2.6)*9+Math.sin(g*7)*y*.012,st=t=>[X(t*H),340-t*H];
+    if(g<.03){S.line(curve([[318,339],[326,333],[336,333],[343,339]]),{w:1.5,d:.85})}
+    else{const w=2+g*3.4,A=[],B=[];for(let i=0;i<=24;i++){const t=i/24,p=st(t);A.push([p[0]-w*(1-t*.55),p[1]]);B.push([p[0]+w*(1-t*.55),p[1]])}
+      const leaf=(p,s,L,a,wd)=>{const T=[p[0]+Math.cos(a)*L*s,p[1]-Math.sin(a)*L],dx=T[0]-p[0],dy=T[1]-p[1],nx=-dy/L,ny=dx/L,side=k=>Array.from({length:19},(_,j)=>{const q=j/18,f=Math.sin(Math.pow(q,.74)*Math.PI)*wd*L*k-Math.sin(q*Math.PI)*L*.12*s;return[p[0]+dx*q+nx*f,p[1]+dy*q+ny*f]}),U=side(1),D=side(-1),M=side(0);
+        S.obj([...U,...[...D].reverse()]);S.line(U,{w:1.6,d:.95,taper:.05});S.line(D,{w:1.6,d:.95,taper:.05});S.line(M,{w:1.1,d:.7});S.hatch([...(s>0?D:U),...[...M].reverse()],Math.atan2(dy,dx)+.9,3.4,{d:.45});
+        if(L>46)for(let j=2;j<15;j+=2)for(const E of[U,D])S.line([M[j],[lerp(M[j+2][0],E[j+2][0],.85),lerp(M[j+2][1],E[j+2][1],.85)]],{d:.42,w:1})};
+      S.obj([...A,...[...B].reverse()]);S.line(A,{w:1.5,d:.95,taper:.02});S.line(B,{w:1.5,d:.95,taper:.02});if(w>3.4)S.hatch([...A,...[...B].reverse()],.4,3,{d:.5});
+      // each pair of leaves opens in its turn, then keeps growing
+      [[.03,44,78,1],[.06,50,84,-1],[.2,92,112,-1],[.26,108,108,1],[.4,146,96,1],[.46,162,98,-1],[.6,192,76,-1],[.66,208,72,1],[.8,232,44,1]].forEach(([b,y,max,d],i)=>{const a=(g-b)/.4;if(a<=0)return;const e=1-Math.pow(1-Math.min(1,a),2);leaf(st(Math.min(1,y/H)),d,10+max*e,1.25-e*(1.02-i*.075),.25)});
+      const p=st(1),c=12+26*Math.min(1,g*1.5);leaf(p,-1,c,1.35,.22);leaf(p,1,c*.9,1.15,.22)}
+    return S}
+  put(g,c,x,y,a,k=1){ // paper hides what lies under it
+    const s=this.s;g.save();g.translate((this.w/2+x)*s,(352+y)*s);g.rotate(a);g.scale(k,k);g.translate(-c.width/2,-c.height/2);g.globalCompositeOperation='destination-out';g.fillRect(3*s,3*s,c.width-6*s,c.height-6*s);g.globalCompositeOperation='source-over';g.drawImage(c,0,0);g.restore()}
+  photo(i,frame=1){const q=this.ink(this.plant(this.growth(i),frame),660,496);q.to(1);q.g.globalAlpha=1;q.g.drawImage(this.pot(),0,0);return q.cv}
+  to(p){p=Math.min(1,p);if(p<=this.p)return;this.p=p;this.show(p);if(p*this.len>1000){if(this.as!==this.s){this.as=this.s;const S=new Sketch(this.w,this.h,2);arrow(S,innerWidth<1000?[[414,34],[444,36],[462,48],[466,76]]:[[8,372],[60,384],[112,372],[160,330]]);const q=this.ink(S,this.w,this.h);q.to(1);this.arrowC=q.cv}this.g.drawImage(this.arrowC,0,0)}}
+  show(p){const t=p*this.len,g=this.g,W=this.cv.width,H=this.cv.height,L=this.land,s=this.s;g.globalAlpha=1;
+    if(t<L[0]&&this.n<1){ // the first photo is drawn by hand
+      if(!this.sheet){const S=this.plant(0,1);this.sheet=this.ink(S,660,496)}this.sheet.to(t/L[0]*2);g.clearRect(0,0,W,H);this.sheet.g.globalAlpha=1;const c=this.canvas(660,496),x=c.getContext('2d');x.save();x.beginPath();x.rect(0,0,c.width*Math.max(0,t/L[0]*1.6-.5),c.height);x.clip();x.drawImage(this.pot(),0,0);x.restore();x.drawImage(this.sheet.cv,0,0);this.put(g,c,...this.pose[0]);return}
+    let n=L.findLastIndex(v=>v<=t);
+    if(t<this.start){while(this.n<n){if(this.top)this.put(this.pile.getContext('2d'),this.top,...this.pose[this.n]);else if(this.n<0&&n>=0)this.put(this.pile.getContext('2d'),this.photo(0),...this.pose[0]);this.n=this.n<0?0:this.n+1;this.top=this.n?this.photo(this.n):null}
+      g.clearRect(0,0,W,H);g.drawImage(this.pile,0,0);if(this.top){const k=Math.min(1,(t-L[n])/170),e=1-Math.pow(1-k,3),[x,y,a]=this.pose[n];g.globalAlpha=1;this.put(g,this.top,x+(1-e)*30,y-(1-e)*46,a+(1-e)*.05,1+(1-e)*.07)}return}
+    // the stack is gone: only the plant moves
+    const f=Math.min(this.frames,Math.floor((t-this.start)/this.step)),done=f/this.frames;
+    if(this.n<0){for(let i=0;i<L.length;i++)this.put(this.pile.getContext('2d'),this.photo(i),...this.pose[i]);this.n=L.length-1}
+    if(f!==this.f){this.f=f;this.top=this.photo(L.length+f,0)}
+    g.clearRect(0,0,W,H);const fade=1-(t-this.start)/650;if(fade>0){g.globalAlpha=fade;g.drawImage(this.pile,0,0)}g.globalAlpha=1;this.put(g,this.top,0,0,0);
+    if(!this.bar){const S=new Sketch(660,60,4);S.line([[74,30],[330,29],[626,30]],{w:1.4,d:.5,taper:.02});S.poly([[30,18],[52,30],[30,42]],{over:0,w:1.8,d:.95});S.hatch([[30,18],[52,30],[30,42]],.8,2.6,{d:.7});this.bar=S.build();const F=new Sketch(660,60,9);F.line([[74,30],[330,29],[626,30]],{w:4,d:1,taper:.01,k:1});F.line([[74,31],[330,30],[626,31]],{w:3,d:.9,taper:.01});this.full=F.build()}
+    if(this.bs!==s){this.bs=s;const a=this.ink({build:()=>this.bar},660,60),b=this.ink({build:()=>this.full},660,60);a.to(1);b.to(1);this.barC=a.cv;this.fullC=b.cv}
+    const bx=(this.w-660)/2*s,by=604*s,x=(74+552*done)*s;g.globalAlpha=Math.min(1,(t-this.start)/400);g.drawImage(this.barC,bx,by);g.drawImage(this.fullC,0,0,x,60*s,bx,by,x,60*s);g.globalAlpha=1;g.beginPath();g.arc(bx+x,by+30*s,7*s,0,TAU);g.fill()}
+}
+const HERO={giggle:heroGiggle,digits:heroDigits,voice:heroVoice,note:heroNotebook,stop:StopMotion};
